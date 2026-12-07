@@ -8,7 +8,7 @@ export default function AboutPage() {
       <div className="radhe-container">
         <div className="radhe-story__grid">
           <div className="radhe-story__frame">
-            <img src="/images/festive-gown.jpg" alt="The House of Radhe heritage" />
+            <img src="/images/radhe/col-long-frocks.jpg" alt="The House of Radhe heritage" />
           </div>
 
           <div>

@@ -14,11 +14,11 @@ import {
 } from '../components/Icons';
 
 const STORY_BUBBLES = [
-  { label: 'New today', image: '/images/pure-cotton-mirror.jpg', to: '/shop?sort=newest' },
-  { label: '3-piece sets', image: '/images/mul-chanderi-3pc.jpg', to: '/collections/3-pcs-sets' },
-  { label: '2-piece sets', image: '/images/warli-cotton-2pc.jpg', to: '/collections/2-pcs-sets' },
-  { label: 'Co-ords', image: '/images/coord-cotton-set.jpg', to: '/collections/co-ord-sets' },
-  { label: 'Gowns', image: '/images/festive-gown.jpg', to: '/collections/long-frocks' }
+  { label: 'New today', image: '/images/radhe/col-2-pcs-sets.jpg', to: '/shop?sort=newest' },
+  { label: '3-piece sets', image: '/images/radhe/col-3-pcs-sets.jpg', to: '/collections/3-pcs-sets' },
+  { label: '2-piece sets', image: '/images/radhe/col-2-pcs-sets.jpg', to: '/collections/2-pcs-sets' },
+  { label: 'Co-ords', image: '/images/radhe/col-co-ord-sets.jpg', to: '/collections/co-ord-sets' },
+  { label: 'Gowns', image: '/images/radhe/col-long-frocks.jpg', to: '/collections/long-frocks' }
 ];
 
 export default function HomePage() {
@@ -67,7 +67,7 @@ export default function HomePage() {
         <div className="radhe-container">
           <div className="radhe-hero-card">
             <div className="radhe-hero-card__media">
-              <img src="/images/warli-cotton-2pc.jpg" alt="Kurta sets, made to be worn" />
+              <img src="/images/radhe/col-3-pcs-sets.jpg" alt="Kurta sets, made to be worn" />
             </div>
             <div className="radhe-hero-card__body">
               <p className="radhe-eyebrow">THE HOUSE OF RADHE · KURNOOL</p>
@@ -192,7 +192,7 @@ export default function HomePage() {
         <div className="radhe-container">
           <div className="radhe-story__grid">
             <div className="radhe-story__frame">
-              <img src="/images/hero-editorial.jpg" alt="The House of Radhe flagship showroom" loading="lazy" />
+              <img src="/images/radhe/col-long-frocks.jpg" alt="The House of Radhe flagship showroom" loading="lazy" />
             </div>
 
             <div>

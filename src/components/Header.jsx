@@ -82,11 +82,11 @@ export default function Header() {
         </nav>
 
         <Link to="/" className="radhe-header__logo" aria-label={siteConfig.brandName}>
-          <span className="radhe-crest">
-            <LotusIcon />
-            <span className="radhe-crest__name">{siteConfig.brandName}</span>
-            <span className="radhe-crest__tag">{siteConfig.tagline}</span>
-          </span>
+          <img
+            src="/images/radhe/logo.png"
+            alt={siteConfig.brandName}
+            style={{ height: '54px', width: 'auto', objectFit: 'contain' }}
+          />
         </Link>
 
         <div className="radhe-header__right-group">

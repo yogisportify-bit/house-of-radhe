@@ -1,130 +1,318 @@
-[
-  {
-    "id": "R138",
-    "slug": "mul-chanderi-with-cotton-lining-r138",
-    "name": "Mul Chanderi With Cotton Lining | R138",
-    "description": "Lustrous sage-green Mul Chanderi 3-piece kurta set crafted with full soft cotton lining, delicate yoke embroidery, tailored straight pants, and a sheer matching dupatta.",
-    "price": 1650,
-    "originalPrice": 2970,
-    "images": ["/images/mul-chanderi-3pc.jpg", "/images/hero-editorial.jpg"],
-    "sizes": ["M-38", "L-40", "XL-42", "2XL-44", "3XL-46"],
-    "colors": ["Sage Green", "Champagne"],
-    "category": "3-pcs-sets",
-    "fabric": "Mul Chanderi",
-    "inStock": true,
-    "isNew": true,
-    "isBestSeller": true
-  },
-  {
-    "id": "R180",
-    "slug": "pure-cotton-a-line-real-mirror-work-r180",
-    "name": "Pure Cotton A-Line Collection With Real Mirror Work | R180",
-    "description": "Breathable dusty-rose Pure Mul Cotton A-line kurta set embellished with authentic hand-stitched real mirror work along the neckline and a soft cotton dupatta.",
-    "price": 1650,
-    "originalPrice": 2970,
-    "images": ["/images/pure-cotton-mirror.jpg", "/images/mul-chanderi-3pc.jpg"],
-    "sizes": ["S-36", "M-38", "L-40", "XL-42", "2XL-44"],
-    "colors": ["Dusty Rose", "Ivory"],
-    "category": "3-pcs-sets",
-    "fabric": "Pure Cotton",
-    "inStock": true,
-    "isNew": true,
-    "isBestSeller": true
-  },
-  {
-    "id": "RADHE84",
-    "slug": "warli-print-cotton-kurta-set-radhe84",
-    "name": "Warli Print Cotton Kurta Set – Summer Special | RADHE84",
-    "description": "Earthy terracotta-rust and cream Warli-print 2-piece Pure Cotton kurta and pant set. Lightweight, breathable, and tailored for effortless everyday elegance.",
-    "price": 1200,
-    "originalPrice": 2160,
-    "images": ["/images/warli-cotton-2pc.jpg", "/images/pure-cotton-mirror.jpg"],
-    "sizes": ["M-38", "L-40", "XL-42", "2XL-44", "3XL-46"],
-    "colors": ["Terracotta Rust", "Cream"],
-    "category": "2-pcs-sets",
-    "fabric": "Pure Cotton",
-    "inStock": true,
-    "isNew": true,
-    "isBestSeller": false
-  },
-  {
-    "id": "R206",
-    "slug": "mul-chanderi-cut-dana-work-r206",
-    "name": "Mul Chanderi Collection with Cut Dana Work | R206",
-    "description": "Refined Mul Chanderi 3-piece festive ensemble featuring intricate hand-done cut-dana work on the yoke, comfortable cotton lining, and a scalloped dupatta.",
-    "price": 1900,
-    "originalPrice": 3420,
-    "images": ["/images/mul-chanderi-3pc.jpg", "/images/festive-gown.jpg"],
-    "sizes": ["M-38", "L-40", "XL-42", "2XL-44"],
-    "colors": ["Pistachio Sage", "Antique Gold"],
-    "category": "3-pcs-sets",
-    "fabric": "Mul Chanderi",
-    "inStock": true,
-    "isNew": false,
-    "isBestSeller": true
-  },
-  {
-    "id": "R167",
-    "slug": "co-ord-cotton-set-beautiful-work-r167",
-    "name": "Co-Ord Cotton Set Collections with Artisanal Work | R167",
-    "description": "Contemporary olive-green Pure Cotton 2-piece co-ord set featuring a relaxed tunic top with subtle artisanal thread embroidery and wide-leg trousers.",
-    "price": 1000,
-    "originalPrice": 1800,
-    "images": ["/images/coord-cotton-set.jpg", "/images/warli-cotton-2pc.jpg"],
-    "sizes": ["S-36", "M-38", "L-40", "XL-42", "2XL-44"],
-    "colors": ["Olive Green"],
-    "category": "co-ord-sets",
-    "fabric": "Pure Cotton",
-    "inStock": true,
-    "isNew": true,
-    "isBestSeller": false
-  },
-  {
-    "id": "R144",
-    "slug": "mul-cotton-lining-gown-collection-r144",
-    "name": "Mul Cotton with Cotton Lining Gown Collection | R144",
-    "description": "Flowing deep-burgundy Mul Cotton & Chinon festive gown with full breathable cotton lining, hand-embroidered yoke, and graceful flared silhouette.",
-    "price": 1550,
-    "originalPrice": 2800,
-    "images": ["/images/festive-gown.jpg", "/images/hero-editorial.jpg"],
-    "sizes": ["M-38", "L-40", "XL-42", "2XL-44", "3XL-46"],
-    "colors": ["Deep Burgundy", "Gold"],
-    "category": "long-frocks",
-    "fabric": "Mul Cotton",
-    "inStock": true,
-    "isNew": false,
-    "isBestSeller": true
-  },
-  {
-    "id": "R240",
-    "slug": "pure-banarasi-mul-chanderi-designer-r240",
-    "name": "Pure Banarasi Mul Chanderi Designer Collection | R240",
-    "description": "Heirloom-inspired Banarasi Mul Chanderi 3-piece designer set woven with subtle gold motifs, full cotton lining, and rich festive dupatta.",
-    "price": 3400,
-    "originalPrice": 6120,
-    "images": ["/images/hero-editorial.jpg", "/images/mul-chanderi-3pc.jpg"],
-    "sizes": ["M-38", "L-40", "XL-42", "2XL-44"],
-    "colors": ["Champagne Gold", "Emerald"],
-    "category": "3-pcs-sets",
-    "fabric": "Mul Chanderi",
-    "inStock": true,
-    "isNew": false,
-    "isBestSeller": true
-  },
-  {
-    "id": "R137",
-    "slug": "cotton-2pc-kurta-set-printed-r137",
-    "name": "Cotton 2 Pc Kurta Set – Printed Premium Collection | R137",
-    "description": "Everyday comfort meets artisanal charm in this Pure Cotton 2-piece kurta and pant set with delicate floral block-style print and side pockets.",
-    "price": 1150,
-    "originalPrice": 2070,
-    "images": ["/images/pure-cotton-mirror.jpg", "/images/warli-cotton-2pc.jpg"],
-    "sizes": ["S-36", "M-38", "L-40", "XL-42", "2XL-44", "3XL-46"],
-    "colors": ["Blush Ivory"],
-    "category": "2-pcs-sets",
-    "fabric": "Pure Cotton",
-    "inStock": true,
-    "isNew": false,
-    "isBestSeller": false
-  }
+﻿[
+    {
+        "id":  "7673824346199",
+        "slug":  "cotton-2-pc-kurta-set-printed-premium-collection-r137-1",
+        "name":  "Cotton 2 Pc Kurta Set – Printed Premium Collection | R137",
+        "description":  "Cotton 2 Pc Kurta Set – Printed Premium Collection | R137. Hand-checked for quality and dispatched within 24 hours from The House of Radhe, Kurnool.",
+        "price":  1150,
+        "originalPrice":  2070,
+        "images":  [
+                       "/images/radhe/cotton-2-pc-kurta-set-printed-premium-collection-r137-1-1.jpg",
+                       "/images/radhe/cotton-2-pc-kurta-set-printed-premium-collection-r137-1-2.jpg",
+                       "/images/radhe/cotton-2-pc-kurta-set-printed-premium-collection-r137-1-3.jpg"
+                   ],
+        "sizes":  [
+                      "M-36",
+                      "L-40",
+                      "2XL-44",
+                      "3XL-46"
+                  ],
+        "colors":  [
+
+                   ],
+        "category":  "2-pcs-sets",
+        "fabric":  "Pure Cotton",
+        "inStock":  true,
+        "isNew":  true,
+        "isBestSeller":  false
+    },
+    {
+        "id":  "7637220917335",
+        "slug":  "cotton-flex-2-pc-kurta-set-printed-premium-collection-r137-1",
+        "name":  "Cotton Flex 2 Pc Kurta Set – Printed Premium Collection | R137",
+        "description":  "Cotton Flex 2 Pc Kurta Set – Printed Premium Collection | R137. Hand-checked for quality and dispatched within 24 hours from The House of Radhe, Kurnool.",
+        "price":  1150,
+        "originalPrice":  2070,
+        "images":  [
+                       "/images/radhe/cotton-flex-2-pc-kurta-set-printed-premium-collection-r137-1-1.jpg",
+                       "/images/radhe/cotton-flex-2-pc-kurta-set-printed-premium-collection-r137-1-2.jpg",
+                       "/images/radhe/cotton-flex-2-pc-kurta-set-printed-premium-collection-r137-1-3.jpg"
+                   ],
+        "sizes":  [
+                      "2XL-44"
+                  ],
+        "colors":  [
+
+                   ],
+        "category":  "2-pcs-sets",
+        "fabric":  "Cotton Flex",
+        "inStock":  true,
+        "isNew":  true,
+        "isBestSeller":  false
+    },
+    {
+        "id":  "7747423043671",
+        "slug":  "2-psc-set-1",
+        "name":  "Co-ord Set Cotton Collection | R137",
+        "description":  "Co-ord Set Cotton Collection | R137. Hand-checked for quality and dispatched within 24 hours from The House of Radhe, Kurnool.",
+        "price":  1100,
+        "originalPrice":  1980,
+        "images":  [
+                       "/images/radhe/2-psc-set-1-1.jpg",
+                       "/images/radhe/2-psc-set-1-2.jpg",
+                       "/images/radhe/2-psc-set-1-3.jpg"
+                   ],
+        "sizes":  [
+                      "M-36",
+                      "L-40",
+                      "XL-42",
+                      "2XL-44"
+                  ],
+        "colors":  [
+
+                   ],
+        "category":  "co-ord-sets",
+        "fabric":  "Pure Cotton",
+        "inStock":  true,
+        "isNew":  true,
+        "isBestSeller":  false
+    },
+    {
+        "id":  "7673823723607",
+        "slug":  "cotton-2-pc-kurta-set-printed-premium-collection-r137",
+        "name":  "Cotton 2 Pc Kurta Set – Printed Premium Collection | R137",
+        "description":  "Cotton 2 Pc Kurta Set – Printed Premium Collection | R137. Hand-checked for quality and dispatched within 24 hours from The House of Radhe, Kurnool.",
+        "price":  1150,
+        "originalPrice":  2070,
+        "images":  [
+                       "/images/radhe/cotton-2-pc-kurta-set-printed-premium-collection-r137-1.jpg",
+                       "/images/radhe/cotton-2-pc-kurta-set-printed-premium-collection-r137-2.jpg",
+                       "/images/radhe/cotton-2-pc-kurta-set-printed-premium-collection-r137-3.jpg"
+                   ],
+        "sizes":  [
+                      "M-36",
+                      "L-40",
+                      "3XL-46",
+                      "XL-42"
+                  ],
+        "colors":  [
+
+                   ],
+        "category":  "2-pcs-sets",
+        "fabric":  "Pure Cotton",
+        "inStock":  true,
+        "isNew":  true,
+        "isBestSeller":  false
+    },
+    {
+        "id":  "7671951687767",
+        "slug":  "premium-2-piece-collection-r137",
+        "name":  "Premium 2 Piece Collection | R137",
+        "description":  "Premium 2 Piece Collection | R137. Hand-checked for quality and dispatched within 24 hours from The House of Radhe, Kurnool.",
+        "price":  1600,
+        "originalPrice":  2880,
+        "images":  [
+                       "/images/radhe/premium-2-piece-collection-r137-1.jpg",
+                       "/images/radhe/premium-2-piece-collection-r137-2.jpg",
+                       "/images/radhe/premium-2-piece-collection-r137-3.jpg"
+                   ],
+        "sizes":  [
+                      "XL-42"
+                  ],
+        "colors":  [
+
+                   ],
+        "category":  "2-pcs-sets",
+        "fabric":  "Pure Cotton",
+        "inStock":  true,
+        "isNew":  false,
+        "isBestSeller":  true
+    },
+    {
+        "id":  "7747427991639",
+        "slug":  "2-psc-set-3",
+        "name":  "Co-ord Set Cotton Collection | R137",
+        "description":  "Co-ord Set Cotton Collection | R137. Hand-checked for quality and dispatched within 24 hours from The House of Radhe, Kurnool.",
+        "price":  1100,
+        "originalPrice":  1980,
+        "images":  [
+                       "/images/radhe/2-psc-set-3-1.jpg",
+                       "/images/radhe/2-psc-set-3-2.jpg",
+                       "/images/radhe/2-psc-set-3-3.jpg"
+                   ],
+        "sizes":  [
+                      "M-38",
+                      "L-40",
+                      "XL-42"
+                  ],
+        "colors":  [
+
+                   ],
+        "category":  "co-ord-sets",
+        "fabric":  "Pure Cotton",
+        "inStock":  true,
+        "isNew":  false,
+        "isBestSeller":  true
+    },
+    {
+        "id":  "7892442546263",
+        "slug":  "gaji-satin-2-pcs-set-collection-sale3-1",
+        "name":  "Gaji Satin 2 Pcs Set Collection | SALE3",
+        "description":  "Gaji Satin 2 Pcs Set Collection | SALE3. Hand-checked for quality and dispatched within 24 hours from The House of Radhe, Kurnool.",
+        "price":  800,
+        "originalPrice":  2000,
+        "images":  [
+                       "/images/radhe/gaji-satin-2-pcs-set-collection-sale3-1-1.jpg",
+                       "/images/radhe/gaji-satin-2-pcs-set-collection-sale3-1-2.jpg",
+                       "/images/radhe/gaji-satin-2-pcs-set-collection-sale3-1-3.jpg"
+                   ],
+        "sizes":  [
+                      "S-36",
+                      "M-36",
+                      "L-40",
+                      "XL-42",
+                      "2XL-44"
+                  ],
+        "colors":  [
+
+                   ],
+        "category":  "2-pcs-sets",
+        "fabric":  "Gaji Satin",
+        "inStock":  true,
+        "isNew":  false,
+        "isBestSeller":  true
+    },
+    {
+        "id":  "7892394967127",
+        "slug":  "sale3",
+        "name":  "Gaji Satin 2 Pcs Set Collection | SALE3",
+        "description":  "Gaji Satin 2 Pcs Set Collection | SALE3. Hand-checked for quality and dispatched within 24 hours from The House of Radhe, Kurnool.",
+        "price":  800,
+        "originalPrice":  2000,
+        "images":  [
+                       "/images/radhe/sale3-1.jpg",
+                       "/images/radhe/sale3-2.jpg",
+                       "/images/radhe/sale3-3.jpg"
+                   ],
+        "sizes":  [
+                      "S-36",
+                      "M-36",
+                      "L-40",
+                      "XL-42",
+                      "2XL-44"
+                  ],
+        "colors":  [
+
+                   ],
+        "category":  "2-pcs-sets",
+        "fabric":  "Gaji Satin",
+        "inStock":  true,
+        "isNew":  false,
+        "isBestSeller":  true
+    },
+    {
+        "id":  "7747430252631",
+        "slug":  "2-psc-set-4",
+        "name":  "Co-ord Set Cotton Collection | R137",
+        "description":  "Co-ord Set Cotton Collection | R137. Hand-checked for quality and dispatched within 24 hours from The House of Radhe, Kurnool.",
+        "price":  1100,
+        "originalPrice":  1980,
+        "images":  [
+                       "/images/radhe/2-psc-set-4-1.jpg",
+                       "/images/radhe/2-psc-set-4-2.jpg",
+                       "/images/radhe/2-psc-set-4-3.jpg"
+                   ],
+        "sizes":  [
+                      "M-38",
+                      "XL-42",
+                      "2XL-44"
+                  ],
+        "colors":  [
+
+                   ],
+        "category":  "co-ord-sets",
+        "fabric":  "Pure Cotton",
+        "inStock":  true,
+        "isNew":  false,
+        "isBestSeller":  false
+    },
+    {
+        "id":  "7674460274775",
+        "slug":  "premium-rayon-2-piece-a-line-collection-r201-6",
+        "name":  "Premium Rayon 2 Piece A-Line Collection | R201",
+        "description":  "Premium Rayon 2 Piece A-Line Collection | R201. Hand-checked for quality and dispatched within 24 hours from The House of Radhe, Kurnool.",
+        "price":  600,
+        "originalPrice":  1080,
+        "images":  [
+                       "/images/radhe/premium-rayon-2-piece-a-line-collection-r201-6-1.jpg",
+                       "/images/radhe/premium-rayon-2-piece-a-line-collection-r201-6-2.jpg",
+                       "/images/radhe/premium-rayon-2-piece-a-line-collection-r201-6-3.jpg"
+                   ],
+        "sizes":  [
+                      "M-38",
+                      "L-40"
+                  ],
+        "colors":  [
+
+                   ],
+        "category":  "2-pcs-sets",
+        "fabric":  "Pure Rayon",
+        "inStock":  true,
+        "isNew":  false,
+        "isBestSeller":  false
+    },
+    {
+        "id":  "7674058440791",
+        "slug":  "cotton-2pcs-set-r137-1",
+        "name":  "Cotton 2 Pc Kurta Set – Printed Premium Collection | R137",
+        "description":  "Cotton 2 Pc Kurta Set – Printed Premium Collection | R137. Hand-checked for quality and dispatched within 24 hours from The House of Radhe, Kurnool.",
+        "price":  1150,
+        "originalPrice":  2070,
+        "images":  [
+                       "/images/radhe/cotton-2pcs-set-r137-1-1.jpg",
+                       "/images/radhe/cotton-2pcs-set-r137-1-2.jpg",
+                       "/images/radhe/cotton-2pcs-set-r137-1-3.jpg"
+                   ],
+        "sizes":  [
+                      "2XL-44",
+                      "L-40",
+                      "3XL-46"
+                  ],
+        "colors":  [
+
+                   ],
+        "category":  "2-pcs-sets",
+        "fabric":  "Pure Cotton",
+        "inStock":  true,
+        "isNew":  false,
+        "isBestSeller":  false
+    },
+    {
+        "id":  "7673825624151",
+        "slug":  "cotton-2-pc-kurta-set-printed-premium-collection-r137-3",
+        "name":  "Cotton 2 Pc Kurta Set – Printed Premium Collection | R137",
+        "description":  "Cotton 2 Pc Kurta Set – Printed Premium Collection | R137. Hand-checked for quality and dispatched within 24 hours from The House of Radhe, Kurnool.",
+        "price":  1150,
+        "originalPrice":  2070,
+        "images":  [
+                       "/images/radhe/cotton-2-pc-kurta-set-printed-premium-collection-r137-3-1.jpg",
+                       "/images/radhe/cotton-2-pc-kurta-set-printed-premium-collection-r137-3-2.jpg",
+                       "/images/radhe/cotton-2-pc-kurta-set-printed-premium-collection-r137-3-3.jpg"
+                   ],
+        "sizes":  [
+                      "M-36",
+                      "L-40",
+                      "XL-42",
+                      "2XL-44",
+                      "3XL-46"
+                  ],
+        "colors":  [
+
+                   ],
+        "category":  "2-pcs-sets",
+        "fabric":  "Pure Cotton",
+        "inStock":  true,
+        "isNew":  false,
+        "isBestSeller":  false
+    }
 ]
