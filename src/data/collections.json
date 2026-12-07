@@ -1,0 +1,56 @@
+[
+  {
+    "id": "col-3pcs",
+    "slug": "3-pcs-sets",
+    "name": "3 Pcs Sets",
+    "caption": "Complete kurta, pant & dupatta ensembles",
+    "description": "Thoughtfully crafted Mul Chanderi, Pure Cotton, and Banarasi 3-piece ensembles with breathable cotton lining.",
+    "image": "/images/mul-chanderi-3pc.jpg",
+    "featured": true
+  },
+  {
+    "id": "col-2pcs",
+    "slug": "2-pcs-sets",
+    "name": "2 Pcs Sets",
+    "caption": "Effortless everyday cotton & festive pairs",
+    "description": "Breathable Pure Mul Cotton and Warli print 2-piece kurta sets designed for all-day grace.",
+    "image": "/images/warli-cotton-2pc.jpg",
+    "featured": true
+  },
+  {
+    "id": "col-coord",
+    "slug": "co-ord-sets",
+    "name": "Co-Ord Sets",
+    "caption": "Modern tailored comfort with ethnic soul",
+    "description": "Contemporary Pure Cotton co-ord sets featuring subtle artisanal embroidery and relaxed tailoring.",
+    "image": "/images/coord-cotton-set.jpg",
+    "featured": true
+  },
+  {
+    "id": "col-gowns",
+    "slug": "long-frocks",
+    "name": "Gowns",
+    "caption": "Flowing silhouettes for graceful occasions",
+    "description": "Mul Cotton and Pure Chinon long gowns with cotton lining and handwork yokes.",
+    "image": "/images/festive-gown.jpg",
+    "featured": true
+  },
+  {
+    "id": "col-chanderi",
+    "slug": "mul-chanderi",
+    "name": "Mul Chanderi Edit",
+    "caption": "Lustrous weaves with soft cotton lining",
+    "description": "Signature festive and semi-formal Mul Chanderi kurtas with cut-dana, zardozi, and handwork.",
+    "image": "/images/mul-chanderi-3pc.jpg",
+    "featured": false
+  },
+  {
+    "id": "col-cotton",
+    "slug": "pure-cotton",
+    "name": "Pure Mul Cotton",
+    "caption": "Breathable prints & real mirror work",
+    "description": "Handpicked summer-friendly Pure Cotton and Mul Cotton kurta sets with authentic mirror work.",
+    "image": "/images/pure-cotton-mirror.jpg",
+    "featured": false
+  }
+]

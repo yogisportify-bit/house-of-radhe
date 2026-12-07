@@ -1,0 +1,96 @@
+import { useEffect, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
+import { api } from '../services/api';
+import ProductCard from '../components/ProductCard';
+import QuickViewModal from '../components/QuickViewModal';
+
+export default function ShopPage() {
+  const [searchParams, setSearchParams] = useSearchParams();
+  const [products, setProducts] = useState([]);
+  const [qvProduct, setQvProduct] = useState(null);
+
+  const category = searchParams.get('category') || 'all';
+  const fabric = searchParams.get('fabric') || 'all';
+  const size = searchParams.get('size') || 'all';
+  const sort = searchParams.get('sort') || 'featured';
+
+  useEffect(() => {
+    api.getProducts({ category, fabric, size, sort }).then(setProducts);
+  }, [category, fabric, size, sort]);
+
+  const updateFilter = (key, val) => {
+    const next = new URLSearchParams(searchParams);
+    if (val === 'all') next.delete(key);
+    else next.set(key, val);
+    setSearchParams(next);
+  };
+
+  return (
+    <section>
+      <div className="radhe-collection-banner">
+        <div className="radhe-container">
+          <p className="radhe-eyebrow radhe-eyebrow--ivory">THE HOUSE OF RADHE</p>
+          <h1 className="radhe-collection-banner__title">All Clothing</h1>
+          <p className="radhe-collection-banner__desc">
+            Filter by silhouette, fabric, or size to find your perfect fit.
+          </p>
+        </div>
+      </div>
+
+      <div className="radhe-container radhe-collection-layout">
+        <div className="radhe-collection-toolbar">
+          <div className="radhe-filter-bar">
+            <select className="radhe-select" value={category} onChange={(e) => updateFilter('category', e.target.value)} aria-label="Filter by category">
+              <option value="all">All Categories</option>
+              <option value="3-pcs-sets">3 Pcs Sets</option>
+              <option value="2-pcs-sets">2 Pcs Sets</option>
+              <option value="co-ord-sets">Co-Ord Sets</option>
+              <option value="long-frocks">Gowns</option>
+            </select>
+
+            <select className="radhe-select" value={fabric} onChange={(e) => updateFilter('fabric', e.target.value)} aria-label="Filter by fabric">
+              <option value="all">All Fabrics</option>
+              <option value="Mul Chanderi">Mul Chanderi</option>
+              <option value="Pure Cotton">Pure Cotton</option>
+              <option value="Mul Cotton">Mul Cotton</option>
+            </select>
+
+            <select className="radhe-select" value={size} onChange={(e) => updateFilter('size', e.target.value)} aria-label="Filter by size">
+              <option value="all">All Sizes</option>
+              <option value="S-36">S - 36</option>
+              <option value="M-38">M - 38</option>
+              <option value="L-40">L - 40</option>
+              <option value="XL-42">XL - 42</option>
+              <option value="2XL-44">2XL - 44</option>
+              <option value="3XL-46">3XL - 46</option>
+            </select>
+          </div>
+
+          <select className="radhe-select" value={sort} onChange={(e) => updateFilter('sort', e.target.value)} aria-label="Sort products">
+            <option value="featured">Sort: Featured</option>
+            <option value="newest">Newest Arrivals</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+          </select>
+        </div>
+
+        {products.length > 0 ? (
+          <div className="radhe-product-grid">
+            {products.map((product) => (
+              <ProductCard key={product.id} product={product} onQuickView={setQvProduct} />
+            ))}
+          </div>
+        ) : (
+          <div className="radhe-empty-state">
+            <p>No pieces match your selected filters.</p>
+            <button type="button" className="radhe-btn radhe-btn--forest" onClick={() => setSearchParams({})}>
+              <span>Reset Filters</span>
+            </button>
+          </div>
+        )}
+      </div>
+
+      <QuickViewModal product={qvProduct} onClose={() => setQvProduct(null)} />
+    </section>
+  );
+}
