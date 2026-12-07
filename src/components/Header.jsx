@@ -23,8 +23,6 @@ export default function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
 
-  const isHome = pathname === '/';
-
   useEffect(() => {
     const onScroll = () => setIsSolid(window.scrollY > 40);
     window.addEventListener('scroll', onScroll, { passive: true });
@@ -52,11 +50,7 @@ export default function Header() {
   };
 
   return (
-    <header
-      className={`radhe-header ${isHome ? 'is-transparent' : 'is-ivory'} ${
-        isSolid ? 'is-solid' : ''
-      }`}
-    >
+    <header className={`radhe-header ${isSolid ? 'is-solid' : ''}`}>
       <div className="radhe-header__bar">
         <button
           type="button"

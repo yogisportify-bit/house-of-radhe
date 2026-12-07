@@ -1,45 +1,37 @@
 /* ==========================================================================
-   The House of Radhe — Heritage Luxury Design Tokens
+   The House of Radhe — Warm Cream, Rich Brown & Gold Design Tokens
    ========================================================================== */
 
 :root {
-  --radhe-void: #040906;
-  --radhe-forest-deep: #0f1d15;
-  --radhe-forest: #17281c;
-  --radhe-forest-mid: #1d3527;
-  --radhe-forest-soft: #223a28;
-  --radhe-forest-footer: #141f12;
+  --radhe-void: #321004;
+  --radhe-brown-deep: #321004;
+  --radhe-brown: #5c341a;
+  --radhe-brown-mid: #6b3f21;
+  --radhe-brown-hover: #422411;
 
-  --radhe-ivory: #F3EBDD;
-  --radhe-ivory-hi: #FBF6EC;
-  --radhe-ivory-lo: #EDE2CE;
-  --radhe-ivory-border: rgba(184, 154, 98, 0.28);
+  --radhe-cream-bg: #faf7f2;
+  --radhe-surface: #ffffff;
+  --radhe-surface-soft: #f3ece1;
+  --radhe-border: #e6ddd0;
 
-  --radhe-gold-deep: #8a6420;
   --radhe-gold: #c9a35f;
-  --radhe-gold-light: #eccf8b;
-  --radhe-gold-ink: #7C6132;
-  --radhe-gold-border: rgba(201, 163, 95, 0.35);
+  --radhe-gold-ink: #8a6420;
+  --radhe-gold-light: #e7cfa0;
 
-  --radhe-walnut: #3B3025;
-  --radhe-walnut-muted: rgba(59, 48, 37, 0.72);
-  --radhe-cream: #efe4c8;
-  --radhe-cream-hi: #f7efdc;
-  --radhe-cream-dim: rgba(239, 228, 200, 0.68);
-  --radhe-ink-on-gold: #241a0c;
+  --radhe-ink: #321004;
+  --radhe-ink-muted: #7a6a5e;
 
-  --radhe-sale: #c2554e;
-  --radhe-wishlist: #8E3B2E;
+  --radhe-sale: #b94a3e;
+  --radhe-wishlist: #8e3b2e;
 
   --font-serif: 'Playfair Display', Georgia, serif;
   --font-serif-italic: 'Cormorant Garamond', Georgia, serif;
   --font-sans: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-script: 'Great Vibes', cursive;
 
-  --radhe-max: 1440px;
-  --radhe-gutter: clamp(18px, 4vw, 64px);
-  --radhe-radius-card: 12px;
-  --radhe-radius-arch: 999px 999px 16px 16px;
+  --radhe-max: 1360px;
+  --radhe-gutter: clamp(16px, 4vw, 48px);
+  --radhe-radius: 10px;
   --radhe-ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --hdr-height: 88px;
+  --hdr-height: 76px;
 }

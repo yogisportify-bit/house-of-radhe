@@ -7,6 +7,7 @@ import Header from './components/Header';
 import Footer from './components/Footer';
 import CartDrawer from './components/CartDrawer';
 import ScrollToTop from './components/ScrollToTop';
+import MobileBottomNav from './components/MobileBottomNav';
 import { WhatsappIcon } from './components/Icons';
 
 import HomePage from './pages/HomePage';
@@ -52,6 +53,7 @@ export default function App() {
 
           <Footer />
           <CartDrawer />
+          <MobileBottomNav />
 
           <a
             className="radhe-whatsapp-fab"
