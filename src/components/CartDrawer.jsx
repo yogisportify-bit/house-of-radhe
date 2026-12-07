@@ -84,7 +84,20 @@ export default function CartDrawer() {
               <span>Subtotal</span>
               <strong>{formatINR(subtotal)}</strong>
             </div>
-            <p className="radhe-drawer__note">{siteConfig.dispatchNote}</p>
+            <p className="radhe-drawer__note">
+              {siteConfig.dispatchNote} · Delivered in 3–7 working days.
+            </p>
+            <p className="radhe-drawer__note">
+              Size question?{' '}
+              <a
+                href={`https://wa.me/${siteConfig.store.whatsappNumber}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{ textDecoration: 'underline' }}
+              >
+                WhatsApp us before you pay
+              </a>
+            </p>
             <Link to="/cart" onClick={closeDrawer} className="radhe-btn radhe-btn--gold-solid radhe-btn--full">
               <span>Review Bag &amp; Checkout</span>
               <ArrowRightIcon />

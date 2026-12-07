@@ -40,7 +40,22 @@ export default function ProductDetailPage() {
           <h1 className="radhe-section-title radhe-section-title--ivory">Piece Not Found</h1>
           <Link to="/shop" className="radhe-btn radhe-btn--forest"><span>Back to Shop</span></Link>
         </div>
-      </section>
+        <div className="radhe-sticky-buy">
+        <div>
+          <span style={{ display: 'block', fontSize: '11px', color: 'var(--radhe-gold-ink)' }}>{selectedSize || 'Standard'}</span>
+          <strong style={{ fontSize: '15px' }}>{formatINR(product.price)}</strong>
+        </div>
+        <button
+          type="button"
+          className="radhe-btn radhe-btn--forest"
+          style={{ padding: '10px 20px' }}
+          disabled={!product.inStock}
+          onClick={() => addToCart(product, selectedSize, qty)}
+        >
+          <span>{product.inStock ? 'Add to Bag' : 'Sold Out'}</span>
+        </button>
+      </div>
+    </section>
     );
   }
 
@@ -96,6 +111,13 @@ export default function ProductDetailPage() {
 
             <p className="radhe-pdp__tax-note">{siteConfig.shippingNote}</p>
             <p className="radhe-pdp__dispatch">{siteConfig.dispatchNote}</p>
+
+            <div className="radhe-pdp__chips">
+              <span className="radhe-pdp__chip">{product.fabric}</span>
+              <span className="radhe-pdp__chip">Cotton Lining</span>
+              <span className="radhe-pdp__chip">Strict Quality Check</span>
+              <span className="radhe-pdp__chip">24-Hr Dispatch</span>
+            </div>
 
             {product.colors?.length > 0 && (
               <div className="radhe-pdp__fieldset">
@@ -161,6 +183,57 @@ export default function ProductDetailPage() {
                 <HeartIcon filled={saved} />
                 <span>{saved ? 'Saved in Wishlist' : 'Add to Wishlist'}</span>
               </button>
+
+              <p style={{ margin: 0, textAlign: 'center', fontSize: '12px', color: 'var(--radhe-walnut-muted)' }}>
+                Need help choosing your size?{' '}
+                <a
+                  href={`https://wa.me/${siteConfig.store.whatsappNumber}?text=${encodeURIComponent(`Hi, I need size help for ${product.name} (${selectedSize})`)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{ color: 'var(--radhe-gold-ink)', textDecoration: 'underline', fontWeight: 500 }}
+                >
+                  WhatsApp us
+                </a>
+              </p>
+            </div>
+
+            <div className="radhe-set-tiles" aria-label="What is in the set">
+              <div className="radhe-set-tile">
+                <strong>1 · Kurta / Top</strong>
+                <span>{product.fabric} with soft breathable cotton lining</span>
+              </div>
+              <div className="radhe-set-tile">
+                <strong>2 · Bottom</strong>
+                <span>Matching tailored cotton/chanderi pants</span>
+              </div>
+              <div className="radhe-set-tile">
+                <strong>3 · Styling</strong>
+                <span>Matching dupatta / artisanal finish</span>
+              </div>
+            </div>
+
+            <div className="radhe-trust-card" aria-label="Before you order">
+              <div className="radhe-trust-card__item">
+                <strong>Which size do I pick?</strong>
+                <span>Sizes follow Indian standard bust measurements (S-36 to 3XL-46). Not sure? WhatsApp us before ordering.</span>
+              </div>
+              <div className="radhe-trust-card__item">
+                <strong>When will it reach me?</strong>
+                <span>Dispatched within 24 hours from Kurnool; delivered in 3–7 working days across India.</span>
+              </div>
+              <div className="radhe-trust-card__item">
+                <strong>Can I return or exchange it?</strong>
+                <span>{siteConfig.returnPolicyNote}</span>
+              </div>
+              <div className="radhe-trust-card__item">
+                <strong>Visit our Kurnool store</strong>
+                <span>
+                  {siteConfig.store.address} ·{' '}
+                  <a href={siteConfig.store.mapsUrl} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'underline' }}>
+                    Find us on maps
+                  </a>
+                </span>
+              </div>
             </div>
 
             <div className="radhe-pdp__accordions">
@@ -215,6 +288,21 @@ export default function ProductDetailPage() {
             </div>
           </div>
         )}
+      </div>
+      <div className="radhe-sticky-buy">
+        <div>
+          <span style={{ display: 'block', fontSize: '11px', color: 'var(--radhe-gold-ink)' }}>{selectedSize || 'Standard'}</span>
+          <strong style={{ fontSize: '15px' }}>{formatINR(product.price)}</strong>
+        </div>
+        <button
+          type="button"
+          className="radhe-btn radhe-btn--forest"
+          style={{ padding: '10px 20px' }}
+          disabled={!product.inStock}
+          onClick={() => addToCart(product, selectedSize, qty)}
+        >
+          <span>{product.inStock ? 'Add to Bag' : 'Sold Out'}</span>
+        </button>
       </div>
     </section>
   );

@@ -95,32 +95,33 @@ export default function Header() {
           </span>
         </Link>
 
-        <nav className="radhe-nav radhe-nav--right" aria-label="Primary navigation right">
-          <ul className="radhe-nav__list">
-            <li>
-              <NavLink to="/collections/co-ord-sets" className={({ isActive }) => `radhe-nav__link ${isActive ? 'is-active' : ''}`}>
-                Co-Ord Sets
-              </NavLink>
-            </li>
-            <li>
-              <NavLink to="/collections/long-frocks" className={({ isActive }) => `radhe-nav__link ${isActive ? 'is-active' : ''}`}>
-                Gowns
-              </NavLink>
-            </li>
-            <li>
-              <NavLink to="/about" className={({ isActive }) => `radhe-nav__link ${isActive ? 'is-active' : ''}`}>
-                Our Story
-              </NavLink>
-            </li>
-            <li>
-              <NavLink to="/contact" className={({ isActive }) => `radhe-nav__link ${isActive ? 'is-active' : ''}`}>
-                Contact
-              </NavLink>
-            </li>
-          </ul>
-        </nav>
+        <div className="radhe-header__right-group">
+          <nav className="radhe-nav radhe-nav--right" aria-label="Primary navigation right">
+            <ul className="radhe-nav__list">
+              <li>
+                <NavLink to="/collections/co-ord-sets" className={({ isActive }) => `radhe-nav__link ${isActive ? 'is-active' : ''}`}>
+                  Co-Ord Sets
+                </NavLink>
+              </li>
+              <li>
+                <NavLink to="/collections/long-frocks" className={({ isActive }) => `radhe-nav__link ${isActive ? 'is-active' : ''}`}>
+                  Gowns
+                </NavLink>
+              </li>
+              <li>
+                <NavLink to="/about" className={({ isActive }) => `radhe-nav__link ${isActive ? 'is-active' : ''}`}>
+                  Our Story
+                </NavLink>
+              </li>
+              <li>
+                <NavLink to="/contact" className={({ isActive }) => `radhe-nav__link ${isActive ? 'is-active' : ''}`}>
+                  Contact
+                </NavLink>
+              </li>
+            </ul>
+          </nav>
 
-        <div className="radhe-header__utils">
+          <div className="radhe-header__utils">
           <button
             type="button"
             className="radhe-header__icon-btn"
@@ -144,6 +145,7 @@ export default function Header() {
             <BagIcon />
             {itemCount > 0 && <span className="radhe-cart-count">{itemCount}</span>}
           </button>
+          </div>
         </div>
       </div>
 
