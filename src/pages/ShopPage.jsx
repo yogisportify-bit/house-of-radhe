@@ -10,29 +10,32 @@ export default function ShopPage() {
   const [qvProduct, setQvProduct] = useState(null);
 
   const category = searchParams.get('category') || 'all';
-  const fabric = searchParams.get('fabric') || 'all';
+  const priceRange = searchParams.get('price') || 'all';
   const size = searchParams.get('size') || 'all';
+  const inStockOnly = searchParams.get('stock') === '1';
   const sort = searchParams.get('sort') || 'featured';
 
   useEffect(() => {
-    api.getProducts({ category, fabric, size, sort }).then(setProducts);
-  }, [category, fabric, size, sort]);
+    api.getProducts({ category, priceRange, size, inStockOnly, sort }).then(setProducts);
+  }, [category, priceRange, size, inStockOnly, sort]);
 
   const updateFilter = (key, val) => {
     const next = new URLSearchParams(searchParams);
-    if (val === 'all') next.delete(key);
+    if (!val || val === 'all') next.delete(key);
     else next.set(key, val);
     setSearchParams(next);
   };
+
+  const hasActiveFilters = category !== 'all' || priceRange !== 'all' || size !== 'all' || inStockOnly;
 
   return (
     <section>
       <div className="radhe-collection-banner">
         <div className="radhe-container">
-          <p className="radhe-eyebrow radhe-eyebrow--ivory">THE HOUSE OF RADHE</p>
+          <p className="radhe-eyebrow">THE HOUSE OF RADHE</p>
           <h1 className="radhe-collection-banner__title">All Clothing</h1>
           <p className="radhe-collection-banner__desc">
-            Filter by silhouette, fabric, or size to find your perfect fit.
+            Filter by category, price, size, or availability to find your perfect fit.
           </p>
         </div>
       </div>
@@ -48,11 +51,11 @@ export default function ShopPage() {
               <option value="long-frocks">Gowns</option>
             </select>
 
-            <select className="radhe-select" value={fabric} onChange={(e) => updateFilter('fabric', e.target.value)} aria-label="Filter by fabric">
-              <option value="all">All Fabrics</option>
-              <option value="Mul Chanderi">Mul Chanderi</option>
-              <option value="Pure Cotton">Pure Cotton</option>
-              <option value="Mul Cotton">Mul Cotton</option>
+            <select className="radhe-select" value={priceRange} onChange={(e) => updateFilter('price', e.target.value)} aria-label="Filter by price">
+              <option value="all">All Prices</option>
+              <option value="under-1000">Under ₹1,000</option>
+              <option value="1000-1500">₹1,000 – ₹1,500</option>
+              <option value="above-1500">Above ₹1,500</option>
             </select>
 
             <select className="radhe-select" value={size} onChange={(e) => updateFilter('size', e.target.value)} aria-label="Filter by size">
@@ -64,6 +67,21 @@ export default function ShopPage() {
               <option value="2XL-44">2XL - 44</option>
               <option value="3XL-46">3XL - 46</option>
             </select>
+
+            <label style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '13px', cursor: 'pointer' }}>
+              <input
+                type="checkbox"
+                checked={inStockOnly}
+                onChange={(e) => updateFilter('stock', e.target.checked ? '1' : '')}
+              />
+              <span>In stock only</span>
+            </label>
+
+            {hasActiveFilters && (
+              <button type="button" className="radhe-view-all" onClick={() => setSearchParams({})}>
+                Clear all
+              </button>
+            )}
           </div>
 
           <select className="radhe-select" value={sort} onChange={(e) => updateFilter('sort', e.target.value)} aria-label="Sort products">
@@ -74,17 +92,21 @@ export default function ShopPage() {
           </select>
         </div>
 
+        <p style={{ margin: '0 0 18px', fontSize: '13px', color: 'var(--radhe-ink-muted)' }}>
+          Showing {products.length} {products.length === 1 ? 'piece' : 'pieces'}
+        </p>
+
         {products.length > 0 ? (
           <div className="radhe-product-grid">
-            {products.map((product) => (
-              <ProductCard key={product.id} product={product} onQuickView={setQvProduct} />
+            {products.map((product, idx) => (
+              <ProductCard key={product.id} product={product} onQuickView={setQvProduct} index={idx} />
             ))}
           </div>
         ) : (
           <div className="radhe-empty-state">
             <p>No pieces match your selected filters.</p>
-            <button type="button" className="radhe-btn radhe-btn--forest" onClick={() => setSearchParams({})}>
-              <span>Reset Filters</span>
+            <button type="button" className="radhe-btn radhe-btn--brown" onClick={() => setSearchParams({})}>
+              <span>Clear All Filters</span>
             </button>
           </div>
         )}

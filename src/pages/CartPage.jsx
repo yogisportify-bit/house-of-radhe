@@ -58,14 +58,10 @@ export default function CartPage() {
               </div>
               <p className="radhe-drawer__note">{siteConfig.dispatchNote}</p>
 
-              <button
-                type="button"
-                className="radhe-btn radhe-btn--forest radhe-btn--full"
-                onClick={() => setCheckoutInfoOpen((prev) => !prev)}
-              >
+              <Link to="/checkout" className="radhe-btn radhe-btn--brown radhe-btn--full">
                 <span>Proceed to Checkout</span>
                 <ArrowRightIcon />
-              </button>
+              </Link>
 
               {checkoutInfoOpen && (
                 <div className="radhe-demo-notice">

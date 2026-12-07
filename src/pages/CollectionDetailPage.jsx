@@ -10,18 +10,27 @@ export default function CollectionDetailPage() {
   const [products, setProducts] = useState([]);
   const [sort, setSort] = useState('featured');
   const [sizeFilter, setSizeFilter] = useState('all');
+  const [priceRange, setPriceRange] = useState('all');
+  const [inStockOnly, setInStockOnly] = useState(false);
   const [qvProduct, setQvProduct] = useState(null);
 
   useEffect(() => {
     api.getCollectionBySlug(slug).then(setCollection);
-    api.getProducts({ category: slug, size: sizeFilter, sort }).then(setProducts);
-  }, [slug, sizeFilter, sort]);
+    api.getProducts({ category: slug, size: sizeFilter, priceRange, inStockOnly, sort }).then(setProducts);
+  }, [slug, sizeFilter, priceRange, inStockOnly, sort]);
+
+  const clearFilters = () => {
+    setSizeFilter('all');
+    setPriceRange('all');
+    setInStockOnly(false);
+    setSort('featured');
+  };
 
   return (
     <section>
       <div className="radhe-collection-banner">
         <div className="radhe-container">
-          <p className="radhe-eyebrow radhe-eyebrow--ivory">CURATED COLLECTION</p>
+          <p className="radhe-eyebrow">CURATED COLLECTION</p>
           <h1 className="radhe-collection-banner__title">
             {collection ? collection.name : 'Collection'}
           </h1>
@@ -33,7 +42,7 @@ export default function CollectionDetailPage() {
 
       <div className="radhe-container radhe-collection-layout">
         <div className="radhe-size-strip" style={{ marginTop: 0, marginBottom: '20px', paddingTop: 0, borderTop: 0 }}>
-          <span className="radhe-size-strip__label" style={{ color: 'var(--radhe-gold-ink)' }}>Your Size:</span>
+          <span className="radhe-size-strip__label">Your Size:</span>
           <div className="radhe-size-strip__links">
             {['all', 'S-36', 'M-38', 'L-40', 'XL-42', '2XL-44', '3XL-46'].map((sz) => (
               <button
@@ -49,7 +58,31 @@ export default function CollectionDetailPage() {
         </div>
 
         <div className="radhe-collection-toolbar">
-          <p style={{ margin: 0 }}>{products.length} {products.length === 1 ? 'piece' : 'pieces'}</p>
+          <div className="radhe-filter-bar">
+            <span style={{ fontSize: '13px', color: 'var(--radhe-ink-muted)' }}>
+              {products.length} {products.length === 1 ? 'piece' : 'pieces'}
+            </span>
+            <select className="radhe-select" value={priceRange} onChange={(e) => setPriceRange(e.target.value)} aria-label="Filter by price">
+              <option value="all">All Prices</option>
+              <option value="under-1000">Under ₹1,000</option>
+              <option value="1000-1500">₹1,000 – ₹1,500</option>
+              <option value="above-1500">Above ₹1,500</option>
+            </select>
+            <label style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '13px', cursor: 'pointer' }}>
+              <input
+                type="checkbox"
+                checked={inStockOnly}
+                onChange={(e) => setInStockOnly(e.target.checked)}
+              />
+              <span>In stock only</span>
+            </label>
+            {(sizeFilter !== 'all' || priceRange !== 'all' || inStockOnly) && (
+              <button type="button" className="radhe-view-all" onClick={clearFilters}>
+                Clear all
+              </button>
+            )}
+          </div>
+
           <div>
             <label htmlFor="col-sort" style={{ marginRight: '8px', fontSize: '13px' }}>Sort by:</label>
             <select
@@ -68,14 +101,14 @@ export default function CollectionDetailPage() {
 
         {products.length > 0 ? (
           <div className="radhe-product-grid">
-            {products.map((product) => (
-              <ProductCard key={product.id} product={product} onQuickView={setQvProduct} />
+            {products.map((product, idx) => (
+              <ProductCard key={product.id} product={product} onQuickView={setQvProduct} index={idx} />
             ))}
           </div>
         ) : (
           <div className="radhe-empty-state">
-            <p>No pieces found in this collection.</p>
-            <Link to="/shop" className="radhe-btn radhe-btn--forest">
+            <p>No pieces found matching these filters.</p>
+            <Link to="/shop" className="radhe-btn radhe-btn--brown">
               <span>Explore All Clothing</span>
             </Link>
           </div>

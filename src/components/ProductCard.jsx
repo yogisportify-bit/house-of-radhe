@@ -1,22 +1,39 @@
 import { Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import { useCart } from '../context/CartContext';
 import { useWishlist } from '../context/WishlistContext';
 import { formatINR, getDiscountPercent } from '../utils/formatters';
 import { EyeIcon, HeartIcon } from './Icons';
 
-export default function ProductCard({ product, onQuickView }) {
-  const { addToCart } = useCart();
+export default function ProductCard({ product, onQuickView, index = 0 }) {
+  const { addToCart, showToast } = useCart();
   const { isWishlisted, toggleWishlist } = useWishlist();
 
   const discount = getDiscountPercent(product.price, product.originalPrice);
   const saved = isWishlisted(product.id);
   const stockLabel =
-    product.sizes?.length === 1
+    !product.inStock
+      ? 'Sold out'
+      : product.sizes?.length === 1
       ? `Only ${product.sizes[0]} left`
       : `${product.sizes?.length || 0} sizes in stock`;
 
+  const handleWishlist = () => {
+    toggleWishlist(product.id);
+    showToast(
+      saved ? `Removed "${product.name}" from wishlist` : `Saved "${product.name}" to wishlist`,
+      'info'
+    );
+  };
+
   return (
-    <article className="radhe-pc">
+    <motion.article
+      className="radhe-pc"
+      initial={{ opacity: 0, y: 16 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.12 }}
+      transition={{ duration: 0.35, delay: Math.min(index * 0.05, 0.25) }}
+    >
       <div className="radhe-pc__media">
         <Link to={`/product/${product.slug}`} className="radhe-pc__img-link" aria-label={product.name}>
           <img
@@ -42,24 +59,28 @@ export default function ProductCard({ product, onQuickView }) {
         )}
 
         <div className="radhe-pc__top-btns">
-          <button
+          <motion.button
             type="button"
+            whileTap={{ scale: 0.85 }}
+            animate={saved ? { scale: [1, 1.2, 1] } : { scale: 1 }}
+            transition={{ duration: 0.25 }}
             className={`radhe-pc__icon-btn ${saved ? 'is-wishlisted' : ''}`}
-            onClick={() => toggleWishlist(product.id)}
+            onClick={handleWishlist}
             aria-label={saved ? 'Remove from wishlist' : 'Add to wishlist'}
           >
             <HeartIcon filled={saved} />
-          </button>
+          </motion.button>
 
           {onQuickView && (
-            <button
+            <motion.button
               type="button"
+              whileTap={{ scale: 0.9 }}
               className="radhe-pc__icon-btn"
               onClick={() => onQuickView(product)}
               aria-label={`Quick view ${product.name}`}
             >
               <EyeIcon />
-            </button>
+            </motion.button>
           )}
         </div>
 
@@ -92,6 +113,6 @@ export default function ProductCard({ product, onQuickView }) {
         </div>
         <span className="radhe-pc__stock-chip">{stockLabel}</span>
       </div>
-    </article>
+    </motion.article>
   );
 }

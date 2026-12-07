@@ -28,6 +28,20 @@ export const api = {
       list = list.filter((p) => p.sizes.includes(filters.size));
     }
 
+    if (filters.inStockOnly) {
+      list = list.filter((p) => p.inStock);
+    }
+
+    if (filters.priceRange && filters.priceRange !== 'all') {
+      if (filters.priceRange === 'under-1000') {
+        list = list.filter((p) => p.price < 1000);
+      } else if (filters.priceRange === '1000-1500') {
+        list = list.filter((p) => p.price >= 1000 && p.price <= 1500);
+      } else if (filters.priceRange === 'above-1500') {
+        list = list.filter((p) => p.price > 1500);
+      }
+    }
+
     if (filters.search) {
       const q = filters.search.trim().toLowerCase();
       list = list.filter(
