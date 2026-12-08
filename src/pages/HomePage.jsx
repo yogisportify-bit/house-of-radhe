@@ -30,7 +30,7 @@ const HERO_SLIDES = [
     eyebrow: 'THE HOUSE OF RADHE · KURNOOL',
     title: 'Kurta sets, made to be worn',
     subtitle: 'Thoughtfully curated Pure Mul Cotton, Mul Chanderi & Co-Ord silhouettes for modern feminine living.',
-    image: '/images/radhe/col-3-pcs-sets.jpg',
+    image: '/images/radhe/hero-magenta-editorial.jpg',
     primaryLabel: 'Shop new today',
     primaryTo: '/shop?sort=newest',
     secondaryLabel: '3-Piece Sets',
