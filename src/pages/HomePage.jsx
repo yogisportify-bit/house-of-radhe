@@ -30,7 +30,7 @@ const HERO_SLIDES = [
     eyebrow: 'THE HOUSE OF RADHE · KURNOOL',
     title: 'Kurta sets, made to be worn',
     subtitle: 'Thoughtfully curated Pure Mul Cotton, Mul Chanderi & Co-Ord silhouettes for modern feminine living.',
-    image: '/images/radhe/hero-magenta-editorial.jpg',
+    image: '/images/radhe/cotton-2-pc-kurta-set-printed-premium-collection-r137-1-1.jpg',
     primaryLabel: 'Shop new today',
     primaryTo: '/shop?sort=newest',
     secondaryLabel: '3-Piece Sets',
@@ -41,7 +41,7 @@ const HERO_SLIDES = [
     eyebrow: 'EVERYDAY COTTON & GAJI SATIN',
     title: 'Effortless 2-Piece Elegance',
     subtitle: 'Breathable cotton flex, printed sets & festive Gaji Satin dispatched within 24 hours.',
-    image: '/images/radhe/col-2-pcs-sets.jpg',
+    image: '/images/radhe/premium-2-piece-collection-r137-1.jpg',
     primaryLabel: 'Explore 2 Pcs Sets',
     primaryTo: '/collections/2-pcs-sets',
     secondaryLabel: 'Shop Co-Ord Sets',
@@ -52,7 +52,7 @@ const HERO_SLIDES = [
     eyebrow: 'FESTIVE & OCCASION EDIT',
     title: 'Graceful Flowing Silhouettes',
     subtitle: 'Hand-checked ethnic gowns and boutique ensembles crafted for timeless celebrations.',
-    image: '/images/radhe/col-long-frocks.jpg',
+    image: '/images/radhe/gaji-satin-2-pcs-set-collection-sale3-1-1.jpg',
     primaryLabel: 'Explore Gowns',
     primaryTo: '/collections/long-frocks',
     secondaryLabel: 'View All Collections',
@@ -134,14 +134,6 @@ export default function HomePage() {
             onMouseLeave={() => setHeroPaused(false)}
           >
             <FloatingPetals />
-            <button
-              type="button"
-              className="radhe-hero-nav radhe-hero-nav--prev"
-              onClick={() => setSlideIdx((prev) => (prev - 1 + HERO_SLIDES.length) % HERO_SLIDES.length)}
-              aria-label="Previous slide"
-            >
-              &larr;
-            </button>
 
             <div className="radhe-hero-card__media">
               <AnimatePresence mode="wait">
@@ -183,15 +175,6 @@ export default function HomePage() {
                 </motion.div>
               </AnimatePresence>
             </div>
-
-            <button
-              type="button"
-              className="radhe-hero-nav radhe-hero-nav--next"
-              onClick={() => setSlideIdx((prev) => (prev + 1) % HERO_SLIDES.length)}
-              aria-label="Next slide"
-            >
-              &rarr;
-            </button>
           </div>
 
           <div className="radhe-hero-dots" role="tablist" aria-label="Hero slide indicators">

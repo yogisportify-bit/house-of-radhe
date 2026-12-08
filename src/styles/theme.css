@@ -297,26 +297,6 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .radhe-hero-card__media { position: relative; aspect-ratio: 16 / 10; height: 100%; overflow: hidden; }
 .radhe-hero-card__media img { width: 100%; height: 100%; object-fit: cover; object-position: center 15%; }
 .radhe-hero-card__body { padding: clamp(24px, 4vw, 56px); }
-.radhe-hero-nav {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  z-index: 4;
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.92);
-  border: 1px solid var(--radhe-border);
-  color: var(--radhe-ink);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 4px 14px rgba(50, 16, 4, 0.12);
-  transition: background 0.2s ease, color 0.2s ease;
-}
-.radhe-hero-nav:hover { background: var(--radhe-brown); color: #ffffff; }
-.radhe-hero-nav--prev { left: 14px; }
-.radhe-hero-nav--next { right: 14px; }
 .radhe-hero-dots {
   display: flex;
   justify-content: center;
@@ -687,9 +667,6 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 @media (max-width: 767px) {
   body { padding-bottom: 62px; }
-  .radhe-hero-nav { top: 96px; width: 32px; height: 32px; }
-  .radhe-hero-nav--prev { left: 10px; }
-  .radhe-hero-nav--next { right: 10px; }
   .radhe-bubbles-row { justify-content: flex-start; }
   .radhe-proof-bar { grid-template-columns: 1fr; text-align: left; }
   .radhe-proof-item { justify-content: flex-start; }
