@@ -287,15 +287,15 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .radhe-hero-card {
   position: relative;
   display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
+  grid-template-columns: 0.85fr 1.15fr;
   background: var(--radhe-surface-soft);
   border: 1px solid var(--radhe-border);
   border-radius: 14px;
   overflow: hidden;
   align-items: center;
 }
-.radhe-hero-card__media { position: relative; aspect-ratio: 16 / 10; height: 100%; overflow: hidden; }
-.radhe-hero-card__media img { width: 100%; height: 100%; object-fit: cover; object-position: center 15%; }
+.radhe-hero-card__media { position: relative; aspect-ratio: 3 / 4; max-height: 520px; width: 100%; overflow: hidden; background: var(--radhe-surface-soft); }
+.radhe-hero-card__media img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
 .radhe-hero-card__body { padding: clamp(24px, 4vw, 56px); }
 .radhe-hero-dots {
   display: flex;

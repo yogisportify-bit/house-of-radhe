@@ -141,10 +141,10 @@ export default function HomePage() {
                   key={currentSlide.id}
                   src={currentSlide.image}
                   alt={currentSlide.title}
-                  initial={{ opacity: 0, scale: 1.09, clipPath: 'inset(0 12% 0 0)' }}
-                  animate={{ opacity: 1, scale: 1, clipPath: 'inset(0 0% 0 0)' }}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
-                  transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
+                  transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
                 />
               </AnimatePresence>
             </div>
