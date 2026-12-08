@@ -285,6 +285,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 /* ---------- Audit Home: Warm Split Hero Card ---------- */
 .radhe-hero-band { padding: clamp(18px, 3vw, 34px) 0; }
 .radhe-hero-card {
+  position: relative;
   display: grid;
   grid-template-columns: 1.05fr 0.95fr;
   background: var(--radhe-surface-soft);
@@ -293,9 +294,49 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   overflow: hidden;
   align-items: center;
 }
-.radhe-hero-card__media { aspect-ratio: 16 / 10; height: 100%; }
+.radhe-hero-card__media { position: relative; aspect-ratio: 16 / 10; height: 100%; overflow: hidden; }
 .radhe-hero-card__media img { width: 100%; height: 100%; object-fit: cover; object-position: center 22%; }
 .radhe-hero-card__body { padding: clamp(24px, 4vw, 56px); }
+.radhe-hero-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 4;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid var(--radhe-border);
+  color: var(--radhe-ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 14px rgba(50, 16, 4, 0.12);
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.radhe-hero-nav:hover { background: var(--radhe-brown); color: #ffffff; }
+.radhe-hero-nav--prev { left: 14px; }
+.radhe-hero-nav--next { right: 14px; }
+.radhe-hero-dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+.radhe-hero-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--radhe-border);
+  transition: width 0.25s ease, background 0.25s ease;
+}
+.radhe-hero-dot.is-active { width: 24px; background: var(--radhe-brown); }
+
+@keyframes radheFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-3px); }
+}
+.radhe-btn--float { animation: radheFloat 3.6s ease-in-out infinite; }
 .radhe-hero-card__title {
   margin: 0 0 12px;
   font-family: var(--font-serif);
@@ -383,9 +424,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   border-radius: var(--radhe-radius);
   overflow: hidden;
   display: flex; flex-direction: column;
-  transition: box-shadow 0.25s ease, border-color 0.25s ease;
+  transition: box-shadow 0.3s ease, border-color 0.3s ease, transform 0.3s var(--radhe-ease);
 }
-.radhe-pc:hover { border-color: var(--radhe-gold); box-shadow: 0 12px 28px rgba(50, 16, 4, 0.08); }
+.radhe-pc:hover { border-color: var(--radhe-gold); box-shadow: 0 14px 32px rgba(50, 16, 4, 0.11); transform: translateY(-4px); }
 .radhe-pc__media { position: relative; background: var(--radhe-surface-soft); }
 .radhe-pc__img-link { position: relative; display: block; width: 100%; aspect-ratio: 3 / 4; overflow: hidden; }
 .radhe-pc__img {

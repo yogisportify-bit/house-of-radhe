@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { siteConfig } from '../data/siteConfig';
+import { FadeInSection } from './MotionPrimitives';
 import { FacebookIcon, InstagramIcon, LotusIcon, YoutubeIcon } from './Icons';
 
 export default function Footer() {
@@ -7,7 +8,8 @@ export default function Footer() {
 
   return (
     <footer className="radhe-footer" role="contentinfo">
-      <div className="radhe-container">
+      <FadeInSection>
+        <div className="radhe-container">
         <div className="radhe-footer__statement">
           <LotusIcon />
           <p className="radhe-footer__kicker">MORE THAN FASHION · A FEELING</p>
@@ -93,7 +95,8 @@ export default function Footer() {
             &uarr; Back to Top
           </button>
         </div>
-      </div>
+        </div>
+      </FadeInSection>
     </footer>
   );
 }
