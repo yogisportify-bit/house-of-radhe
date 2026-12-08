@@ -753,4 +753,75 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  .radhe-petals, .radhe-curtain-overlay { display: none !important; }
 }
+
+/* ---------- Cinematic Curtain Intro & Floating Petals ---------- */
+.radhe-curtain-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto;
+}
+.radhe-curtain-panel {
+  position: absolute;
+  top: 0; bottom: 0;
+  width: 50%;
+  background: linear-gradient(180deg, #321004 0%, #5c341a 50%, #321004 100%);
+}
+.radhe-curtain-panel--left { left: 0; border-right: 1px solid rgba(201, 163, 95, 0.35); }
+.radhe-curtain-panel--right { right: 0; border-left: 1px solid rgba(201, 163, 95, 0.35); }
+.radhe-curtain-crest {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+  padding: 28px 36px;
+  background: rgba(250, 247, 242, 0.96);
+  border: 1px solid var(--radhe-gold);
+  border-radius: 12px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+}
+.radhe-curtain-logo { height: 72px; width: auto; object-fit: contain; }
+.radhe-curtain-rule { display: block; width: 120px; height: 1px; background: var(--radhe-gold); }
+.radhe-curtain-tag { margin: 0; font-family: var(--font-serif-italic); font-style: italic; font-size: 16px; color: var(--radhe-brown); }
+.radhe-curtain-skip {
+  margin-top: 4px;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--radhe-gold-ink);
+  text-decoration: underline;
+}
+
+.radhe-petals {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+.radhe-petal {
+  position: absolute;
+  top: -20px;
+  border-radius: 75% 10% 75% 10%;
+  background: radial-gradient(circle at 30% 30%, rgba(231, 207, 160, 0.75), rgba(201, 163, 95, 0.35));
+}
+
+.radhe-btn--glow { position: relative; overflow: hidden; }
+.radhe-btn--glow::after {
+  content: '';
+  position: absolute;
+  top: 0; left: -120%;
+  width: 60%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+  transition: left 0.6s ease;
+}
+.radhe-btn--glow:hover::after { left: 140%; }
+.radhe-btn--glow:hover { box-shadow: 0 8px 24px rgba(92, 52, 26, 0.28); }

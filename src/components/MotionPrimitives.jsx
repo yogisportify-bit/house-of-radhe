@@ -3,14 +3,43 @@ import { motion, useScroll, useTransform } from 'framer-motion';
 
 const LUXURY_EASE = [0.22, 1, 0.36, 1];
 
-export function FadeInSection({ children, className = '', delay = 0, y = 22 }) {
+export function FadeInSection({ children, className = '', delay = 0, y = 24 }) {
   return (
     <motion.div
       className={className}
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.14 }}
-      transition={{ duration: 0.55, delay, ease: LUXURY_EASE }}
+      transition={{ duration: 0.6, delay, ease: LUXURY_EASE }}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+export function SlideInSection({ children, className = '', direction = 'left', delay = 0 }) {
+  const offset = direction === 'left' ? -28 : 28;
+  return (
+    <motion.div
+      className={className}
+      initial={{ opacity: 0, x: offset }}
+      whileInView={{ opacity: 1, x: 0 }}
+      viewport={{ once: true, amount: 0.14 }}
+      transition={{ duration: 0.6, delay, ease: LUXURY_EASE }}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+export function MaskReveal({ children, className = '', delay = 0 }) {
+  return (
+    <motion.div
+      className={className}
+      initial={{ clipPath: 'inset(12% 0% 0% 0%)', opacity: 0, scale: 1.04 }}
+      whileInView={{ clipPath: 'inset(0% 0% 0% 0%)', opacity: 1, scale: 1 }}
+      viewport={{ once: true, amount: 0.14 }}
+      transition={{ duration: 0.75, delay, ease: LUXURY_EASE }}
     >
       {children}
     </motion.div>
@@ -26,7 +55,7 @@ export function WordReveal({ text, className = '' }) {
       animate="visible"
       variants={{
         hidden: {},
-        visible: { transition: { staggerChildren: 0.06 } }
+        visible: { transition: { staggerChildren: 0.065 } }
       }}
       style={{ display: 'inline-block' }}
     >
@@ -34,11 +63,11 @@ export function WordReveal({ text, className = '' }) {
         <motion.span
           key={`${word}-${idx}`}
           variants={{
-            hidden: { opacity: 0, y: 14 },
+            hidden: { opacity: 0, y: 16 },
             visible: {
               opacity: 1,
               y: 0,
-              transition: { duration: 0.45, ease: LUXURY_EASE }
+              transition: { duration: 0.48, ease: LUXURY_EASE }
             }
           }}
           style={{ display: 'inline-block', marginRight: '0.28em' }}
@@ -56,7 +85,7 @@ export function ParallaxFrame({ children, className = '' }) {
     target: ref,
     offset: ['start end', 'end start']
   });
-  const y = useTransform(scrollYProgress, [0, 1], [-14, 14]);
+  const y = useTransform(scrollYProgress, [0, 1], [-18, 18]);
 
   return (
     <div ref={ref} className={className} style={{ overflow: 'hidden' }}>

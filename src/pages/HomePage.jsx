@@ -5,7 +5,8 @@ import { api } from '../services/api';
 import { siteConfig } from '../data/siteConfig';
 import ProductCard from '../components/ProductCard';
 import QuickViewModal from '../components/QuickViewModal';
-import { FadeInSection, ParallaxFrame, WordReveal } from '../components/MotionPrimitives';
+import { FadeInSection, MaskReveal, ParallaxFrame, SlideInSection, WordReveal } from '../components/MotionPrimitives';
+import FloatingPetals from '../components/FloatingPetals';
 import {
   ArrowRightIcon,
   InstagramIcon,
@@ -132,6 +133,7 @@ export default function HomePage() {
             onMouseEnter={() => setHeroPaused(true)}
             onMouseLeave={() => setHeroPaused(false)}
           >
+            <FloatingPetals />
             <button
               type="button"
               className="radhe-hero-nav radhe-hero-nav--prev"
@@ -147,10 +149,10 @@ export default function HomePage() {
                   key={currentSlide.id}
                   src={currentSlide.image}
                   alt={currentSlide.title}
-                  initial={{ opacity: 0, scale: 1.06 }}
-                  animate={{ opacity: 1, scale: 1 }}
+                  initial={{ opacity: 0, scale: 1.09, clipPath: 'inset(0 12% 0 0)' }}
+                  animate={{ opacity: 1, scale: 1, clipPath: 'inset(0 0% 0 0)' }}
                   exit={{ opacity: 0 }}
-                  transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+                  transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
                 />
               </AnimatePresence>
             </div>
@@ -170,7 +172,7 @@ export default function HomePage() {
                   </h1>
                   <p className="radhe-hero-card__sub">{currentSlide.subtitle}</p>
                   <div className="radhe-hero-card__ctas">
-                    <Link to={currentSlide.primaryTo} className="radhe-btn radhe-btn--brown radhe-btn--float">
+                    <Link to={currentSlide.primaryTo} className="radhe-btn radhe-btn--brown radhe-btn--float radhe-btn--glow">
                       <span>{currentSlide.primaryLabel}</span>
                       <ArrowRightIcon />
                     </Link>
@@ -250,13 +252,13 @@ export default function HomePage() {
       {/* 4. Shop by Category + Size Chips */}
       <section className="radhe-section radhe-section--soft" id="explore" aria-label="Shop by category">
         <div className="radhe-container">
-          <FadeInSection>
+          <SlideInSection direction="left">
             <div className="radhe-section-head radhe-section-head--center">
               <p className="radhe-eyebrow">CURATED SILHOUETTES</p>
               <h2 className="radhe-section-title">Shop by Category</h2>
               <p className="radhe-section-sub">Timeless Indian silhouettes designed for every fit.</p>
             </div>
-          </FadeInSection>
+          </SlideInSection>
 
           <div className="radhe-cat-grid">
             {primaryCategories.map((col, idx) => (
@@ -332,7 +334,7 @@ export default function HomePage() {
               <img src="/images/radhe/col-long-frocks.jpg" alt="The House of Radhe flagship showroom" loading="lazy" />
             </ParallaxFrame>
 
-            <FadeInSection delay={0.1}>
+            <SlideInSection direction="right" delay={0.1}>
               <p className="radhe-eyebrow">A BRAND BUILT BEYOND THE SCREEN</p>
               <h2 className="radhe-section-title">Experience The House of Radhe in Kurnool</h2>
               <p style={{ lineHeight: 1.8, margin: '14px 0' }}>
@@ -352,7 +354,7 @@ export default function HomePage() {
                   href={siteConfig.store.mapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="radhe-btn radhe-btn--brown"
+                  className="radhe-btn radhe-btn--brown radhe-btn--glow"
                 >
                   <span>Find Us on Maps</span>
                   <ArrowRightIcon />
@@ -361,7 +363,7 @@ export default function HomePage() {
                   <span>Our Story</span>
                 </Link>
               </div>
-            </FadeInSection>
+            </SlideInSection>
           </div>
         </div>
       </section>
@@ -419,13 +421,7 @@ export default function HomePage() {
 
           <div className="radhe-social__grid">
             {products.slice(0, 6).map((p, idx) => (
-              <motion.div
-                key={p.id}
-                initial={{ opacity: 0, scale: 0.96 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true, amount: 0.12 }}
-                transition={{ duration: 0.4, delay: idx * 0.05 }}
-              >
+              <MaskReveal key={p.id} delay={idx * 0.06}>
                 <Link to={`/product/${p.slug}`} className="radhe-social__tile" style={{ display: 'block' }}>
                   <img src={p.images[0]} alt={p.name} loading="lazy" />
                   <span className="radhe-social__hover">
@@ -433,7 +429,7 @@ export default function HomePage() {
                     <span>Shop Look</span>
                   </span>
                 </Link>
-              </motion.div>
+              </MaskReveal>
             ))}
           </div>
         </div>

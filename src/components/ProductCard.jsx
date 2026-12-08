@@ -35,22 +35,29 @@ export default function ProductCard({ product, onQuickView, index = 0 }) {
       transition={{ duration: 0.35, delay: Math.min(index * 0.05, 0.25) }}
     >
       <div className="radhe-pc__media">
-        <Link to={`/product/${product.slug}`} className="radhe-pc__img-link" aria-label={product.name}>
-          <img
-            className="radhe-pc__img radhe-pc__img--primary"
-            src={product.images[0]}
-            alt={product.name}
-            loading="lazy"
-          />
-          {product.images[1] && (
+        <motion.div
+          initial={{ clipPath: 'inset(8% 0% 0% 0%)', scale: 1.04 }}
+          whileInView={{ clipPath: 'inset(0% 0% 0% 0%)', scale: 1 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <Link to={`/product/${product.slug}`} className="radhe-pc__img-link" aria-label={product.name}>
             <img
-              className="radhe-pc__img radhe-pc__img--alt"
-              src={product.images[1]}
-              alt={`${product.name} alternate view`}
+              className="radhe-pc__img radhe-pc__img--primary"
+              src={product.images[0]}
+              alt={product.name}
               loading="lazy"
             />
-          )}
-        </Link>
+            {product.images[1] && (
+              <img
+                className="radhe-pc__img radhe-pc__img--alt"
+                src={product.images[1]}
+                alt={`${product.name} alternate view`}
+                loading="lazy"
+              />
+            )}
+          </Link>
+        </motion.div>
 
         {!product.inStock ? (
           <span className="radhe-pc__badge radhe-pc__badge--soldout">Sold Out</span>

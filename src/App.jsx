@@ -8,6 +8,7 @@ import Header from './components/Header';
 import Footer from './components/Footer';
 import CartDrawer from './components/CartDrawer';
 import Toast from './components/Toast';
+import CinematicIntro from './components/CinematicIntro';
 import ScrollToTop from './components/ScrollToTop';
 import MobileBottomNav from './components/MobileBottomNav';
 import { WhatsappIcon } from './components/Icons';
@@ -67,6 +68,7 @@ export default function App() {
             </a>
 
             <AnnouncementBar />
+            <CinematicIntro />
             <Header />
 
             <main id="main-content" role="main">
