@@ -733,52 +733,108 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; scroll-behavior: auto !important; }
-  .radhe-petals, .radhe-curtain-overlay { display: none !important; }
+  .radhe-petals, .radhe-splash { display: none !important; }
 }
 
-/* ---------- Cinematic Curtain Intro & Floating Petals ---------- */
-.radhe-curtain-overlay {
+/* ---------- Luxury Cream, Beige & Gold Splash Screen ---------- */
+.radhe-splash {
   position: fixed;
   inset: 0;
   z-index: 200;
   display: flex;
   align-items: center;
   justify-content: center;
-  pointer-events: auto;
+  padding: 24px;
+  background: radial-gradient(circle at 50% 42%, #ffffff 0%, #faf7f2 48%, #efe5d5 100%);
 }
-.radhe-curtain-panel {
+.radhe-splash__frame {
   position: absolute;
-  top: 0; bottom: 0;
-  width: 50%;
-  background: linear-gradient(180deg, #321004 0%, #5c341a 50%, #321004 100%);
+  inset: clamp(14px, 3vw, 28px);
+  border: 1px solid rgba(201, 163, 95, 0.38);
+  border-radius: 12px;
+  pointer-events: none;
 }
-.radhe-curtain-panel--left { left: 0; border-right: 1px solid rgba(201, 163, 95, 0.35); }
-.radhe-curtain-panel--right { right: 0; border-left: 1px solid rgba(201, 163, 95, 0.35); }
-.radhe-curtain-crest {
+.radhe-splash__content {
   position: relative;
   z-index: 2;
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: 12px;
-  padding: 28px 36px;
-  background: rgba(250, 247, 242, 0.96);
-  border: 1px solid var(--radhe-gold);
-  border-radius: 12px;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+  max-width: 420px;
+  width: 100%;
+  padding: clamp(28px, 5vw, 48px) clamp(20px, 4vw, 36px);
 }
-.radhe-curtain-logo { height: 72px; width: auto; object-fit: contain; }
-.radhe-curtain-rule { display: block; width: 120px; height: 1px; background: var(--radhe-gold); }
-.radhe-curtain-tag { margin: 0; font-family: var(--font-serif-italic); font-style: italic; font-size: 16px; color: var(--radhe-brown); }
-.radhe-curtain-skip {
-  margin-top: 4px;
+.radhe-splash__halo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: clamp(180px, 40vw, 260px);
+  height: clamp(180px, 40vw, 260px);
+  transform: translate(-50%, -62%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(201, 163, 95, 0.16) 0%, transparent 70%);
+  pointer-events: none;
+}
+.radhe-splash__logo {
+  position: relative;
+  height: clamp(78px, 14vw, 112px);
+  width: auto;
+  object-fit: contain;
+  margin-bottom: 18px;
+}
+.radhe-splash__orna {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: min(220px, 70%);
+  margin-bottom: 14px;
+}
+.radhe-splash__line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--radhe-gold), transparent);
+}
+.radhe-splash__diamond {
+  width: 6px;
+  height: 6px;
+  background: var(--radhe-gold);
+  transform: rotate(45deg);
+}
+.radhe-splash__tagline {
+  margin: 0 0 22px;
+  font-family: var(--font-serif-italic);
+  font-style: italic;
+  font-size: clamp(18px, 2.6vw, 22px);
+  letter-spacing: 0.04em;
+  color: var(--radhe-brown);
+}
+.radhe-splash__loader {
+  width: min(190px, 65%);
+  height: 2px;
+  background: rgba(201, 163, 95, 0.22);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+.radhe-splash__loader-bar {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: left center;
+  background: linear-gradient(90deg, var(--radhe-gold), var(--radhe-brown));
+}
+.radhe-splash__skip {
   font-size: 10px;
-  letter-spacing: 0.2em;
+  font-weight: 500;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
   color: var(--radhe-gold-ink);
-  text-decoration: underline;
+  opacity: 0.78;
+  transition: opacity 0.2s ease;
 }
+.radhe-splash__skip:hover { opacity: 1; text-decoration: underline; }
 
 .radhe-petals {
   position: absolute;

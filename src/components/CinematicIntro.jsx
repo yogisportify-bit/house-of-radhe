@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { siteConfig } from '../data/siteConfig';
 
+const LUXURY_EASE = [0.22, 1, 0.36, 1];
+
 export default function CinematicIntro() {
   const [visible, setVisible] = useState(() => {
     try {
@@ -18,7 +20,7 @@ export default function CinematicIntro() {
       try {
         window.sessionStorage.setItem('radhe_intro_seen', '1');
       } catch {}
-    }, 1500);
+    }, 2300);
     return () => clearTimeout(timer);
   }, [visible]);
 
@@ -33,41 +35,64 @@ export default function CinematicIntro() {
     <AnimatePresence>
       {visible && (
         <motion.div
-          className="radhe-curtain-overlay"
+          className="radhe-splash"
           initial={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-          aria-hidden="true"
+          exit={{ opacity: 0, scale: 1.02 }}
+          transition={{ duration: 0.65, ease: LUXURY_EASE }}
+          role="status"
+          aria-label="Welcome to The House of Radhe"
         >
-          <motion.div
-            className="radhe-curtain-panel radhe-curtain-panel--left"
-            initial={{ x: 0 }}
-            exit={{ x: '-100%' }}
-            transition={{ duration: 0.8, ease: [0.77, 0, 0.175, 1] }}
-          />
-          <motion.div
-            className="radhe-curtain-panel radhe-curtain-panel--right"
-            initial={{ x: 0 }}
-            exit={{ x: '100%' }}
-            transition={{ duration: 0.8, ease: [0.77, 0, 0.175, 1] }}
-          />
+          <div className="radhe-splash__frame" aria-hidden="true" />
 
           <motion.div
-            className="radhe-curtain-crest"
-            initial={{ opacity: 0, scale: 0.92 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 1.04 }}
-            transition={{ duration: 0.55 }}
+            className="radhe-splash__content"
+            initial={{ opacity: 0, y: 14, scale: 0.94 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.7, ease: LUXURY_EASE }}
           >
-            <img src="/images/radhe/logo.png" alt={siteConfig.brandName} className="radhe-curtain-logo" />
-            <motion.span
-              className="radhe-curtain-rule"
-              initial={{ scaleX: 0 }}
-              animate={{ scaleX: 1 }}
-              transition={{ duration: 0.7, delay: 0.2 }}
+            <div className="radhe-splash__halo" aria-hidden="true" />
+
+            <motion.img
+              src="/images/radhe/logo.png"
+              alt={siteConfig.brandName}
+              className="radhe-splash__logo"
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.75, delay: 0.1, ease: LUXURY_EASE }}
             />
-            <p className="radhe-curtain-tag">{siteConfig.tagline}</p>
-            <button type="button" className="radhe-curtain-skip" onClick={skip}>
+
+            <motion.div
+              className="radhe-splash__orna"
+              initial={{ scaleX: 0, opacity: 0 }}
+              animate={{ scaleX: 1, opacity: 1 }}
+              transition={{ duration: 0.65, delay: 0.35, ease: LUXURY_EASE }}
+              aria-hidden="true"
+            >
+              <span className="radhe-splash__line" />
+              <span className="radhe-splash__diamond" />
+              <span className="radhe-splash__line" />
+            </motion.div>
+
+            <motion.p
+              className="radhe-splash__tagline"
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.5, ease: LUXURY_EASE }}
+            >
+              Elegance Woven in Tradition
+            </motion.p>
+
+            <div className="radhe-splash__loader" aria-hidden="true">
+              <motion.span
+                className="radhe-splash__loader-bar"
+                initial={{ scaleX: 0 }}
+                animate={{ scaleX: 1 }}
+                transition={{ duration: 2.0, delay: 0.2, ease: [0.4, 0, 0.2, 1] }}
+              />
+            </div>
+
+            <button type="button" className="radhe-splash__skip" onClick={skip}>
               Enter Boutique
             </button>
           </motion.div>
