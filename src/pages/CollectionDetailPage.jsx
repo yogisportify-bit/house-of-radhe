@@ -3,11 +3,13 @@ import { Link, useParams } from 'react-router-dom';
 import { api } from '../services/api';
 import ProductCard from '../components/ProductCard';
 import QuickViewModal from '../components/QuickViewModal';
+import ProductSkeleton from '../components/ProductSkeleton';
 
 export default function CollectionDetailPage() {
   const { slug } = useParams();
   const [collection, setCollection] = useState(null);
   const [products, setProducts] = useState([]);
+  const [loading, setLoading] = useState(true);
   const [sort, setSort] = useState('featured');
   const [sizeFilter, setSizeFilter] = useState('all');
   const [priceRange, setPriceRange] = useState('all');
@@ -15,8 +17,12 @@ export default function CollectionDetailPage() {
   const [qvProduct, setQvProduct] = useState(null);
 
   useEffect(() => {
+    setLoading(true);
     api.getCollectionBySlug(slug).then(setCollection);
-    api.getProducts({ category: slug, size: sizeFilter, priceRange, inStockOnly, sort }).then(setProducts);
+    api.getProducts({ category: slug, size: sizeFilter, priceRange, inStockOnly, sort }).then((res) => {
+      setProducts(res);
+      setLoading(false);
+    });
   }, [slug, sizeFilter, priceRange, inStockOnly, sort]);
 
   const clearFilters = () => {
@@ -99,7 +105,9 @@ export default function CollectionDetailPage() {
           </div>
         </div>
 
-        {products.length > 0 ? (
+        {loading ? (
+          <ProductSkeleton count={4} />
+        ) : products.length > 0 ? (
           <div className="radhe-product-grid">
             {products.map((product, idx) => (
               <ProductCard key={product.id} product={product} onQuickView={setQvProduct} index={idx} />

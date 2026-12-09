@@ -5,6 +5,7 @@ import { api } from '../services/api';
 import { siteConfig } from '../data/siteConfig';
 import ProductCard from '../components/ProductCard';
 import QuickViewModal from '../components/QuickViewModal';
+import TestimonialsMarquee from '../components/TestimonialsMarquee';
 import { FadeInSection, MaskReveal, ParallaxFrame, SlideInSection, WordReveal } from '../components/MotionPrimitives';
 import FloatingPetals from '../components/FloatingPetals';
 import {
@@ -361,29 +362,7 @@ export default function HomePage() {
             </div>
           </FadeInSection>
 
-          <div className="radhe-testimonials__grid">
-            {siteConfig.testimonials.map((t, idx) => (
-              <motion.blockquote
-                key={t.id}
-                className="radhe-quote-card"
-                initial={{ opacity: 0, y: 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.15 }}
-                transition={{ duration: 0.45, delay: idx * 0.08 }}
-              >
-                <div className="radhe-quote-card__stars" aria-label={`${t.rating} out of 5 stars`}>
-                  {Array.from({ length: t.rating }).map((_, i) => (
-                    <StarIcon key={i} />
-                  ))}
-                </div>
-                <p className="radhe-quote-card__text">“{t.quote}”</p>
-                <footer className="radhe-quote-card__meta">
-                  <strong style={{ color: 'var(--radhe-ink)' }}>{t.author}</strong>
-                  <span>{t.location} · {t.productLabel}</span>
-                </footer>
-              </motion.blockquote>
-            ))}
-          </div>
+          <TestimonialsMarquee testimonials={siteConfig.testimonials} />
         </div>
       </section>
 

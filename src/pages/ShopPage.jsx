@@ -3,10 +3,12 @@ import { useSearchParams } from 'react-router-dom';
 import { api } from '../services/api';
 import ProductCard from '../components/ProductCard';
 import QuickViewModal from '../components/QuickViewModal';
+import ProductSkeleton from '../components/ProductSkeleton';
 
 export default function ShopPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const [products, setProducts] = useState([]);
+  const [loading, setLoading] = useState(true);
   const [qvProduct, setQvProduct] = useState(null);
 
   const category = searchParams.get('category') || 'all';
@@ -16,7 +18,11 @@ export default function ShopPage() {
   const sort = searchParams.get('sort') || 'featured';
 
   useEffect(() => {
-    api.getProducts({ category, priceRange, size, inStockOnly, sort }).then(setProducts);
+    setLoading(true);
+    api.getProducts({ category, priceRange, size, inStockOnly, sort }).then((res) => {
+      setProducts(res);
+      setLoading(false);
+    });
   }, [category, priceRange, size, inStockOnly, sort]);
 
   const updateFilter = (key, val) => {
@@ -96,7 +102,9 @@ export default function ShopPage() {
           Showing {products.length} {products.length === 1 ? 'piece' : 'pieces'}
         </p>
 
-        {products.length > 0 ? (
+        {loading ? (
+          <ProductSkeleton count={4} />
+        ) : products.length > 0 ? (
           <div className="radhe-product-grid">
             {products.map((product, idx) => (
               <ProductCard key={product.id} product={product} onQuickView={setQvProduct} index={idx} />

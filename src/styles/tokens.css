@@ -1,25 +1,25 @@
 /* ==========================================================================
-   The House of Radhe — Warm Cream, Rich Brown & Gold Design Tokens
+   The House of Radhe — Cream, Beige, Espresso & Antique Gold Tokens
    ========================================================================== */
 
 :root {
-  --radhe-void: #321004;
-  --radhe-brown-deep: #321004;
-  --radhe-brown: #5c341a;
-  --radhe-brown-mid: #6b3f21;
-  --radhe-brown-hover: #422411;
+  --radhe-void: #3b1e14;
+  --radhe-brown-deep: #3b1e14;
+  --radhe-brown: #5E3222;
+  --radhe-brown-mid: #5E3222;
+  --radhe-brown-hover: #472417;
 
-  --radhe-cream-bg: #faf7f2;
+  --radhe-cream-bg: #FAF6F1;
   --radhe-surface: #ffffff;
-  --radhe-surface-soft: #f3ece1;
-  --radhe-border: #e6ddd0;
+  --radhe-surface-soft: #F4EDE4;
+  --radhe-border: #e5dacb;
 
-  --radhe-gold: #c9a35f;
-  --radhe-gold-ink: #8a6420;
-  --radhe-gold-light: #e7cfa0;
+  --radhe-gold: #B8924A;
+  --radhe-gold-ink: #8f6e30;
+  --radhe-gold-light: #e2c994;
 
-  --radhe-ink: #321004;
-  --radhe-ink-muted: #7a6a5e;
+  --radhe-ink: #5E3222;
+  --radhe-ink-muted: #7a5c50;
 
   --radhe-sale: #b94a3e;
   --radhe-wishlist: #8e3b2e;

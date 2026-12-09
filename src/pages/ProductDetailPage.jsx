@@ -7,6 +7,8 @@ import { useLocalStorage } from '../hooks/useLocalStorage';
 import { siteConfig } from '../data/siteConfig';
 import { formatINR, getDiscountPercent } from '../utils/formatters';
 import ProductCard from '../components/ProductCard';
+import ZoomableImage from '../components/ZoomableImage';
+import AnimatedAccordion from '../components/AnimatedAccordion';
 import { ArrowRightIcon, HeartIcon } from '../components/Icons';
 
 export default function ProductDetailPage() {
@@ -23,7 +25,6 @@ export default function ProductDetailPage() {
   const [selectedSize, setSelectedSize] = useState('');
   const [sizeError, setSizeError] = useState('');
   const [qty, setQty] = useState(1);
-  const [zoomed, setZoomed] = useState(false);
 
   useEffect(() => {
     api.getProductBySlug(slug).then((p) => {
@@ -31,7 +32,6 @@ export default function ProductDetailPage() {
       setActiveImg(0);
       setQty(1);
       setSizeError('');
-      setZoomed(false);
       if (p) {
         setSelectedSize(p.sizes?.length === 1 ? p.sizes[0] : '');
         api.getRelatedProducts(p, 4).then(setRelated);
@@ -91,13 +91,7 @@ export default function ProductDetailPage() {
 
         <div className="radhe-pdp__grid">
           <div className="radhe-pdp__gallery" aria-label="Product photo gallery">
-            <div
-              className={`radhe-pdp__stage ${zoomed ? 'is-zoomed' : ''}`}
-              onClick={() => setZoomed((z) => !z)}
-              title={zoomed ? 'Click to reset zoom' : 'Click to zoom'}
-            >
-              <img src={product.images[activeImg]} alt={product.name} />
-            </div>
+            <ZoomableImage src={product.images[activeImg]} alt={product.name} />
 
             {product.images.length > 1 && (
               <div className="radhe-pdp__thumbs">
@@ -258,40 +252,33 @@ export default function ProductDetailPage() {
             </div>
 
             <div className="radhe-pdp__accordions">
-              <details className="radhe-accordion" open>
-                <summary>Product Details</summary>
-                <div className="radhe-accordion__body">{product.description}</div>
-              </details>
+              <AnimatedAccordion title="Product Details" defaultOpen>
+                {product.description}
+              </AnimatedAccordion>
 
-              <details className="radhe-accordion">
-                <summary>Size Guide (Indian Standard Sizing)</summary>
-                <div className="radhe-accordion__body">
-                  <table className="radhe-size-table">
-                    <thead>
-                      <tr><th>Size</th><th>Bust (in)</th><th>Waist (in)</th><th>Hip (in)</th></tr>
-                    </thead>
-                    <tbody>
-                      <tr><td>S - 36</td><td>36</td><td>30</td><td>38</td></tr>
-                      <tr><td>M - 38</td><td>38</td><td>32</td><td>40</td></tr>
-                      <tr><td>L - 40</td><td>40</td><td>34</td><td>42</td></tr>
-                      <tr><td>XL - 42</td><td>42</td><td>36</td><td>44</td></tr>
-                      <tr><td>2XL - 44</td><td>44</td><td>38</td><td>46</td></tr>
-                      <tr><td>3XL - 46</td><td>46</td><td>40</td><td>48</td></tr>
-                    </tbody>
-                  </table>
-                </div>
-              </details>
+              <AnimatedAccordion title="Size Guide (Indian Standard Sizing)">
+                <table className="radhe-size-table">
+                  <thead>
+                    <tr><th>Size</th><th>Bust (in)</th><th>Waist (in)</th><th>Hip (in)</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>S - 36</td><td>36</td><td>30</td><td>38</td></tr>
+                    <tr><td>M - 38</td><td>38</td><td>32</td><td>40</td></tr>
+                    <tr><td>L - 40</td><td>40</td><td>34</td><td>42</td></tr>
+                    <tr><td>XL - 42</td><td>42</td><td>36</td><td>44</td></tr>
+                    <tr><td>2XL - 44</td><td>44</td><td>38</td><td>46</td></tr>
+                    <tr><td>3XL - 46</td><td>46</td><td>40</td><td>48</td></tr>
+                  </tbody>
+                </table>
+              </AnimatedAccordion>
 
-              <details className="radhe-accordion">
-                <summary>Shipping &amp; Important Information</summary>
-                <div className="radhe-accordion__body">
-                  <ul>
-                    <li>{siteConfig.dispatchNote}</li>
-                    <li>{siteConfig.shippingNote}</li>
-                    <li>{siteConfig.returnPolicyNote}</li>
-                  </ul>
-                </div>
-              </details>
+              <AnimatedAccordion title="Shipping & Important Information">
+                <ul style={{ margin: 0, paddingLeft: '18px' }}>
+                  <li>{siteConfig.dispatchNote}</li>
+                  <li>{siteConfig.shippingNote}</li>
+                  <li>{siteConfig.returnPolicyNote}</li>
+                </ul>
+              </AnimatedAccordion>
             </div>
           </div>
         </div>
