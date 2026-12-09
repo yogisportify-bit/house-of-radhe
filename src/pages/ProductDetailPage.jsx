@@ -89,7 +89,32 @@ export default function ProductDetailPage() {
           <span>{product.name}</span>
         </nav>
 
-        <div className="radhe-pdp__stack">
+        <div className="radhe-pdp__grid">
+          <div className="radhe-pdp__gallery" aria-label="Product photo gallery">
+            {product.images.length > 1 && (
+              <div className="radhe-pdp__thumbs">
+                {product.images.map((img, idx) => (
+                  <button
+                    key={img + idx}
+                    type="button"
+                    className={`radhe-pdp__thumb ${activeImg === idx ? 'is-active' : ''}`}
+                    onClick={() => setActiveImg(idx)}
+                  >
+                    <img src={img} alt={`${product.name} view ${idx + 1}`} />
+                  </button>
+                ))}
+              </div>
+            )}
+
+            <div
+              className={`radhe-pdp__stage ${zoomed ? 'is-zoomed' : ''}`}
+              onClick={() => setZoomed((z) => !z)}
+              title={zoomed ? 'Click to reset zoom' : 'Click to zoom'}
+            >
+              <img src={product.images[activeImg]} alt={product.name} />
+            </div>
+          </div>
+
           <div className="radhe-pdp__info-panel">
             <p className="radhe-eyebrow">THE HOUSE OF RADHE · {product.fabric}</p>
             <h1 className="radhe-pdp__title">{product.name}</h1>
@@ -267,31 +292,6 @@ export default function ProductDetailPage() {
                   </ul>
                 </div>
               </details>
-            </div>
-          </div>
-
-          <div className="radhe-pdp__gallery" aria-label="Product photo gallery">
-            {product.images.length > 1 && (
-              <div className="radhe-pdp__thumbs">
-                {product.images.map((img, idx) => (
-                  <button
-                    key={img + idx}
-                    type="button"
-                    className={`radhe-pdp__thumb ${activeImg === idx ? 'is-active' : ''}`}
-                    onClick={() => setActiveImg(idx)}
-                  >
-                    <img src={img} alt={`${product.name} view ${idx + 1}`} />
-                  </button>
-                ))}
-              </div>
-            )}
-
-            <div
-              className={`radhe-pdp__stage ${zoomed ? 'is-zoomed' : ''}`}
-              onClick={() => setZoomed((z) => !z)}
-              title={zoomed ? 'Click to reset zoom' : 'Click to zoom'}
-            >
-              <img src={product.images[activeImg]} alt={product.name} />
             </div>
           </div>
         </div>
