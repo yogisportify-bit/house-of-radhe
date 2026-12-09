@@ -91,6 +91,14 @@ export default function ProductDetailPage() {
 
         <div className="radhe-pdp__grid">
           <div className="radhe-pdp__gallery" aria-label="Product photo gallery">
+            <div
+              className={`radhe-pdp__stage ${zoomed ? 'is-zoomed' : ''}`}
+              onClick={() => setZoomed((z) => !z)}
+              title={zoomed ? 'Click to reset zoom' : 'Click to zoom'}
+            >
+              <img src={product.images[activeImg]} alt={product.name} />
+            </div>
+
             {product.images.length > 1 && (
               <div className="radhe-pdp__thumbs">
                 {product.images.map((img, idx) => (
@@ -105,14 +113,6 @@ export default function ProductDetailPage() {
                 ))}
               </div>
             )}
-
-            <div
-              className={`radhe-pdp__stage ${zoomed ? 'is-zoomed' : ''}`}
-              onClick={() => setZoomed((z) => !z)}
-              title={zoomed ? 'Click to reset zoom' : 'Click to zoom'}
-            >
-              <img src={product.images[activeImg]} alt={product.name} />
-            </div>
           </div>
 
           <div className="radhe-pdp__info-panel">
