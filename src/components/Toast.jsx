@@ -3,11 +3,11 @@ import { useCart } from '../context/CartContext';
 import { CloseIcon } from './Icons';
 
 export default function Toast() {
-  const { toast, dismissToast, openDrawer } = useCart();
+  const { toast, isDrawerOpen, dismissToast, openDrawer } = useCart();
 
   return (
     <AnimatePresence>
-      {toast && (
+      {toast && !isDrawerOpen && (
         <motion.div
           key={toast.id}
           initial={{ opacity: 0, y: 24, scale: 0.96 }}

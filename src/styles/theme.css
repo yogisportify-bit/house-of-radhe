@@ -698,7 +698,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .radhe-cart-page__row { grid-template-columns: 70px 1fr; }
   .radhe-bottom-nav { display: flex; }
   .radhe-whatsapp-fab { display: none; }
-  .radhe-toast { bottom: 72px; left: 12px; right: 12px; transform: none; }
+  .radhe-toast { bottom: 72px; left: 12px; right: 12px; transform: none; width: auto; max-width: calc(100vw - 24px); }
 }
 
 /* ---------- Live Search Dropdown & Toast Notifications ---------- */
