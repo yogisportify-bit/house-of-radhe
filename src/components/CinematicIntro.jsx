@@ -20,7 +20,7 @@ export default function CinematicIntro() {
       try {
         window.sessionStorage.setItem('radhe_intro_seen', '1');
       } catch {}
-    }, 2300);
+    }, 2500);
     return () => clearTimeout(timer);
   }, [visible]);
 
@@ -36,9 +36,10 @@ export default function CinematicIntro() {
       {visible && (
         <motion.div
           className="radhe-splash"
-          initial={{ opacity: 1 }}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
           exit={{ opacity: 0, scale: 1.02 }}
-          transition={{ duration: 0.65, ease: LUXURY_EASE }}
+          transition={{ duration: 0.55, ease: LUXURY_EASE }}
           role="status"
           aria-label="Welcome to The House of Radhe"
         >
@@ -46,21 +47,34 @@ export default function CinematicIntro() {
 
           <motion.div
             className="radhe-splash__content"
-            initial={{ opacity: 0, y: 14, scale: 0.94 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.7, ease: LUXURY_EASE }}
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.65, ease: LUXURY_EASE }}
           >
-            <div className="radhe-splash__halo" aria-hidden="true" />
-
-            <motion.img
-              src="/images/radhe/logo.png"
-              alt={siteConfig.brandName}
-              className="radhe-splash__logo"
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.75, delay: 0.1, ease: LUXURY_EASE }}
-            />
+            <div className="radhe-splash__emblem">
+              <motion.div
+                className="radhe-splash__halo"
+                animate={{ scale: [0.96, 1.06, 0.96], opacity: [0.55, 0.85, 0.55] }}
+                transition={{ duration: 2.8, repeat: Infinity, ease: 'easeInOut' }}
+                aria-hidden="true"
+              />
+              <motion.span
+                className="radhe-splash__ring"
+                initial={{ opacity: 0, scale: 0.88, rotate: -18 }}
+                animate={{ opacity: 1, scale: 1, rotate: 0 }}
+                transition={{ duration: 1.1, ease: LUXURY_EASE }}
+                aria-hidden="true"
+              />
+              <motion.img
+                src="/images/radhe/logo.png"
+                alt={siteConfig.brandName}
+                className="radhe-splash__logo"
+                initial={{ opacity: 0, scale: 0.88 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.8, delay: 0.12, ease: LUXURY_EASE }}
+              />
+            </div>
 
             <motion.div
               className="radhe-splash__orna"
@@ -88,7 +102,7 @@ export default function CinematicIntro() {
                 className="radhe-splash__loader-bar"
                 initial={{ scaleX: 0 }}
                 animate={{ scaleX: 1 }}
-                transition={{ duration: 2.0, delay: 0.2, ease: [0.4, 0, 0.2, 1] }}
+                transition={{ duration: 2.2, delay: 0.15, ease: [0.4, 0, 0.2, 1] }}
               />
             </div>
 
