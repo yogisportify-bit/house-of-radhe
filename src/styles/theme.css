@@ -573,14 +573,14 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 .radhe-pdp { padding: 24px 0 72px; }
 .radhe-breadcrumb { font-size: 12px; color: var(--radhe-ink-muted); margin-bottom: 18px; display: flex; gap: 8px; flex-wrap: wrap; }
-.radhe-pdp__grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: clamp(24px, 4vw, 52px); align-items: start; }
-.radhe-pdp__gallery { display: grid; grid-template-columns: 80px 1fr; gap: 14px; }
-.radhe-pdp__thumbs { display: flex; flex-direction: column; gap: 10px; }
-.radhe-pdp__thumb { border: 1px solid var(--radhe-border); padding: 0; overflow: hidden; border-radius: 6px; }
+.radhe-pdp__stack { display: flex; flex-direction: column; gap: 36px; max-width: 820px; margin: 0 auto; }
+.radhe-pdp__gallery { display: flex; flex-direction: column; gap: 14px; }
+.radhe-pdp__thumbs { display: flex; flex-direction: row; flex-wrap: wrap; gap: 10px; }
+.radhe-pdp__thumb { width: 76px; border: 1px solid var(--radhe-border); padding: 0; overflow: hidden; border-radius: 8px; flex-shrink: 0; }
 .radhe-pdp__thumb.is-active { border-color: var(--radhe-brown); border-width: 2px; }
-.radhe-pdp__thumb img { aspect-ratio: 3 / 4; object-fit: cover; }
+.radhe-pdp__thumb img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
 .radhe-pdp__stage { border-radius: 12px; overflow: hidden; border: 1px solid var(--radhe-border); background: var(--radhe-surface); cursor: zoom-in; }
-.radhe-pdp__stage img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; transition: transform 0.35s ease; }
+.radhe-pdp__stage img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: center top; transition: transform 0.35s ease; }
 .radhe-pdp__stage.is-zoomed { cursor: zoom-out; }
 .radhe-pdp__stage.is-zoomed img { transform: scale(1.45); }
 .radhe-pdp__title { margin: 6px 0 10px; font-family: var(--font-serif); font-size: clamp(24px, 2.5vw, 32px); }
@@ -662,7 +662,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .radhe-cat-grid { grid-template-columns: repeat(2, 1fr); }
   .radhe-product-grid { grid-template-columns: repeat(3, 1fr); }
   .radhe-footer__grid { grid-template-columns: repeat(2, 1fr); }
-  .radhe-pdp__grid, .radhe-contact-grid, .radhe-hero-card { grid-template-columns: 1fr; }
+  .radhe-contact-grid, .radhe-hero-card { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 767px) {
@@ -674,9 +674,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .radhe-story__grid, .radhe-newsletter__inner, .radhe-testimonials__grid, .radhe-qv__grid, .radhe-set-tiles { grid-template-columns: 1fr; }
   .radhe-social__grid { grid-template-columns: repeat(3, 1fr); }
   .radhe-footer__grid { grid-template-columns: 1fr; }
-  .radhe-pdp__gallery { grid-template-columns: 1fr; }
-  .radhe-pdp__thumbs { flex-direction: row; overflow-x: auto; }
-  .radhe-pdp__thumb { width: 64px; flex-shrink: 0; }
+  .radhe-pdp__thumb { width: 68px; }
   .radhe-pc__actions { opacity: 1; transform: none; position: static; border: 0; border-top: 1px solid var(--radhe-border); border-radius: 0; }
   .radhe-cart-page__row { grid-template-columns: 70px 1fr; }
   .radhe-bottom-nav { display: flex; }
