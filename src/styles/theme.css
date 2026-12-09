@@ -787,7 +787,13 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   100% { background-position: -200% 0; }
 }
 
-/* ---------- Luxury Ivory, Champagne, Gold & Deep Wine Splash Screen ---------- */
+/* ---------- Luxury Animated Gradient Splash Screen ---------- */
+@keyframes radheSplashFlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
 .radhe-splash {
   position: fixed;
   inset: 0;
@@ -796,7 +802,28 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   display: grid;
   place-items: center;
   padding: 24px;
-  background: radial-gradient(circle at 50% 46%, #FBF8F3 0%, #F5EFE6 55%, #EADFD0 100%);
+  overflow: hidden;
+  background: linear-gradient(130deg, #F5EFE6 0%, #E8D5B7 26%, #E8C8C0 52%, rgba(176, 141, 87, 0.55) 76%, rgba(107, 38, 56, 0.32) 100%);
+  background-size: 260% 260%;
+  animation: radheSplashFlow 11s ease-in-out infinite;
+}
+.radhe-splash__glow-wash {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 48%, rgba(245, 239, 230, 0.92) 0%, rgba(245, 239, 230, 0.62) 38%, transparent 74%);
+  pointer-events: none;
+}
+.radhe-splash__particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+.radhe-splash__particle {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff8eb 0%, #B08D57 65%, transparent 100%);
+  box-shadow: 0 0 8px rgba(176, 141, 87, 0.45);
 }
 .radhe-splash__frame {
   position: absolute;
